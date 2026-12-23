@@ -105,21 +105,14 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .brand h1 { margin: 0; font-size: 16px; letter-spacing: .6px; text-transform: uppercase; }
 .brand span { font-size: 11px; color: var(--cyan); display: block; font-weight: 600; }
 .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.mode-switch {
-  display: inline-flex; background: #0e0e1d; border: 1px solid var(--border); border-radius: 8px; padding: 3px;
-}
-.mode-switch button { border: none; background: transparent; padding: 6px 12px; border-radius: 6px; color: var(--muted); }
-.mode-switch button.active { background: var(--card2); color: #fff; box-shadow: inset 0 0 0 1px var(--border-hi); }
 
 /* LAYOUT */
-.container { max-width: 1320px; margin: 0 auto; padding: 18px; }
+.container { max-width: 1280px; margin: 0 auto; padding: 18px; }
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 .grid-6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
-.sheet-layout { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 16px; align-items: start; }
 @media (max-width: 980px) {
-  .sheet-layout { grid-template-columns: 1fr; }
   .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
@@ -142,7 +135,7 @@ button:disabled { opacity: .45; cursor: not-allowed; }
   color: var(--cyan);
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
 }
-.card h3 { color: var(--pink); font-size: 12px; }
+.card h3 { color: var(--pink); font-size: 12px; margin-top: 14px; }
 
 .field-label {
   display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .6px;
@@ -171,6 +164,17 @@ button:disabled { opacity: .45; cursor: not-allowed; }
   border-color: var(--cyan); color: #fff;
 }
 
+/* SUMMARY STRIP */
+.summary-bar {
+  background: rgba(23,23,45,.88);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+}
+.summary-pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
 /* STAT BOXES */
 .stat-tile {
   background: #101022; border: 1px solid var(--border); border-radius: 8px;
@@ -179,41 +183,6 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .stat-tile .lbl { font-size: 10px; text-transform: uppercase; letter-spacing: .7px; color: var(--muted); }
 .stat-tile .val { font-size: 22px; font-weight: 800; color: #fff; margin: 2px 0; }
 .stat-tile .sub { font-size: 11px; color: var(--cyan); }
-.roll-btn {
-  background: rgba(34,227,255,.1); border: 1px solid rgba(34,227,255,.38);
-  color: var(--cyan); padding: 2px 7px; border-radius: 5px; font-size: 12px; font-weight: 700;
-}
-.roll-btn:hover { background: rgba(34,227,255,.25); color: #fff; }
-
-/* SKILLS */
-.skill-row {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 4px 6px; border-radius: 5px; border-bottom: 1px solid rgba(255,255,255,.04);
-}
-.skill-row:hover { background: rgba(255,255,255,.04); }
-.skill-left { display: flex; align-items: center; gap: 6px; }
-.prof-pip {
-  width: 22px; height: 22px; padding: 0; justify-content: center;
-  border-radius: 4px; font-size: 13px; background: #0d0d1c; border: 1px solid var(--border);
-}
-.prof-pip.proficient { color: var(--cyan); border-color: var(--cyan); }
-.prof-pip.expertise { color: var(--gold); border-color: var(--gold); }
-.prof-pip.half { color: var(--purple); border-color: var(--purple); }
-
-/* TABS */
-.tabs { display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 12px; }
-.tab-btn { background: transparent; border: 1px solid transparent; color: var(--muted); padding: 6px 11px; }
-.tab-btn.active { background: var(--card2); border-color: var(--border-hi); color: #fff; }
-
-/* PIPS */
-.pip-group { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 6px 0; }
-.pip {
-  width: 18px; height: 18px; border-radius: 4px; padding: 0;
-  border: 1px solid var(--cyan); background: rgba(34,227,255,.28);
-}
-.pip.used { background: #0c0c19; border-color: #3a3a66; }
-.pip.danger { border-color: var(--red); background: rgba(255,84,112,.35); }
-.pip.danger.used { background: #0c0c19; border-color: #4a2a38; }
 
 /* ENTRY ITEM */
 .entry {
@@ -238,9 +207,6 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .chip.selected {
   background: rgba(34,227,255,.18); border-color: var(--cyan); color: #fff; font-weight: 600;
 }
-.chip.locked {
-  background: rgba(155,92,255,.22); border-color: var(--purple); color: #e9ddff;
-}
 
 /* MODAL */
 .modal-backdrop {
@@ -258,25 +224,6 @@ button:disabled { opacity: .45; cursor: not-allowed; }
   border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px;
 }
 .modal-header h2 { margin: 0; font-size: 17px; color: var(--gold); }
-
-/* DICE LOG TOAST */
-.roll-drawer {
-  position: fixed; right: 16px; bottom: 16px; z-index: 60;
-  width: 310px; max-width: calc(100vw - 32px);
-  background: rgba(18,18,36,.96); border: 1px solid var(--border-hi);
-  border-radius: 10px; padding: 10px 12px; box-shadow: 0 10px 30px rgba(0,0,0,.6);
-}
-.roll-drawer-head {
-  display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px;
-}
-.roll-log-list { max-height: 150px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; }
-.roll-item {
-  background: #0e0e1e; border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px;
-  display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px;
-}
-.roll-total { font-size: 17px; font-weight: 800; color: var(--cyan); }
-.roll-total.crit { color: var(--green); }
-.roll-total.fumble { color: var(--red); }
 
 .notice {
   background: rgba(34,227,255,.08); border: 1px solid rgba(34,227,255,.32);
@@ -302,7 +249,6 @@ const GAME_DATA = {"classes": {"Cryptist": {"name": "Cryptist", "tagline": "An O
 // ============================================================================
 const ABILITIES = ["Str", "Dex", "Con", "Int", "Wis", "Cha"];
 const ABILITY_NAMES = { Str: "Strength", Dex: "Dexterity", Con: "Constitution", Int: "Intelligence", Wis: "Wisdom", Cha: "Charisma" };
-const ABILITY_INDEX = { Str: 0, Dex: 1, Con: 2, Int: 3, Wis: 4, Cha: 5 };
 const SKILLS = [
   ["acrobatics", "Acrobatics", "Dex"],
   ["animal_handling", "Animal Handling", "Wis"],
@@ -325,7 +271,6 @@ const SKILLS = [
   ["survival", "Survival", "Wis"],
   ["technology", "Technology", "Int"]
 ];
-const SKILL_NAME_TO_KEY = Object.fromEntries(SKILLS.map(([k, n]) => [n, k]));
 const POINT_BUY_COST = { 8:0, 9:1, 10:2, 11:3, 12:4, 13:5, 14:7, 15:9 };
 const STANDARD_ARRAY = [15, 14, 13, 12, 10, 8];
 
@@ -341,37 +286,6 @@ function jsArg(s) {
   return esc(JSON.stringify(String(s == null ? "" : s)));
 }
 function rollDie(sides) { return Math.floor(Math.random() * sides) + 1; }
-function parseDiceAndRoll(expr, advMode = "normal") {
-  const clean = String(expr || "1d20").replace(/\s+/g, "");
-  // Supports e.g. 1d20+5, 2d6+3, 1d8-1, 3d4+3
-  const m = clean.match(/^(\d*)d(\d+)([+-]\d+)?$/i);
-  if (!m) {
-    const flat = parseInt(clean, 10) || 0;
-    return { total: flat, detail: String(flat), isCrit: false, isFumble: false };
-  }
-  const count = parseInt(m[1] || "1", 10);
-  const sides = parseInt(m[2], 10);
-  const bonus = parseInt(m[3] || "0", 10);
-  if (count === 1 && sides === 20 && advMode !== "normal") {
-    const r1 = rollDie(20), r2 = rollDie(20);
-    const pick = advMode === "adv" ? Math.max(r1, r2) : Math.min(r1, r2);
-    return {
-      total: pick + bonus,
-      detail: `[${r1}, ${r2} → ${pick}]${bonus ? signed(bonus) : ""}`,
-      isCrit: pick === 20,
-      isFumble: pick === 1
-    };
-  }
-  const rolls = [];
-  for (let i = 0; i < count; i++) rolls.push(rollDie(sides));
-  const sum = rolls.reduce((a, b) => a + b, 0);
-  return {
-    total: sum + bonus,
-    detail: `[${rolls.join("+")}]${bonus ? signed(bonus) : ""}`,
-    isCrit: count === 1 && sides === 20 && rolls[0] === 20,
-    isFumble: count === 1 && sides === 20 && rolls[0] === 1
-  };
-}
 
 function getTieredValue(mapObj, level, fallback = 0) {
   if (!mapObj) return fallback;
@@ -384,112 +298,102 @@ function getTieredValue(mapObj, level, fallback = 0) {
 }
 
 // ============================================================================
-// DEFAULT CHARACTER STATE
+// BLANK CHARACTER STATE (NO PLACEHOLDER CHARACTER)
 // ============================================================================
-function createDefaultCharacter() {
+function createBlankCharacter() {
   return {
-    schemaVersion: 2,
-    name: "Zara Vex",
-    species: "Saurian",
-    speciesSubChoice: "Quickclaw (Finesse Natural Weapon, Stealth prof, Hide in Lightly Obscured)",
-    speciesSkill: "Arcana",
+    schemaVersion: 3,
+    name: "",
+    species: "",
+    speciesSubChoice: "",
+    speciesSkill: "",
     size: "Medium",
-    homeworld: "Krayta",
-    alignment: "Chaotic Good",
-    background: "Mercenary",
-    bgBonusMode: "2-1", // "2-1" or "1-1-1"
-    bgBonuses: { Str: 0, Dex: 2, Con: 1, Int: 0, Wis: 0, Cha: 0 },
-    bgTechSkill: "Computers", // Mandatory Computers or Technology
-    bgSkills: ["Athletics", "Intimidation"],
-    originFeat: "Sharp Watcher",
+    homeworld: "",
+    alignment: "",
+    background: "",
+    bgBonuses: { Str: 0, Dex: 0, Con: 0, Int: 0, Wis: 0, Cha: 0 },
+    bgTechSkill: "",
+    bgSkills: [],
+    originFeat: "",
     humanOriginFeat: "",
-    className: "Soldier",
-    primaryAbility: "Dex",
+    className: "",
+    primaryAbility: "",
     lv1ClassChoice: "",
     subclass: "",
     subclassSubChoice: "",
     level: 1,
     xp: 0,
-    baseStats: { Str: 12, Dex: 15, Con: 14, Int: 10, Wis: 13, Cha: 8 },
+    baseStats: { Str: 10, Dex: 10, Con: 10, Int: 10, Wis: 10, Cha: 10 },
     asiBonuses: { Str: 0, Dex: 0, Con: 0, Int: 0, Wis: 0, Cha: 0 },
-    statMethod: "standard",
-    hpRolls: [10], // base roll at each level before CON mod & flat bonuses
-    currentHp: 12,
+    statMethod: "manual",
+    hpRolls: [],
     tempHp: 0,
     hitDiceUsed: 0,
     heroicInspiration: false,
     deathSaves: { success: 0, failure: 0 },
     exhaustion: 0,
-    ammo: 25,
     ammoMax: 25,
     classPoolUsed: 0,
-    slotUsed: {}, // { "1": 0, ... }
-    classSkills: ["Perception", "Stealth"],
+    slotUsed: {},
+    classSkills: [],
     expertiseSkills: [],
     extraSkills: [],
     extraSaves: [],
-    fightingStyles: ["Defense"],
-    weaponMasteries: ["Laser Rifle", "Quickblade", "Plasma Pistol"],
-    classOptions: [], // Esoteric Secrets / Psi Shaping / Schematics
-    feats: [], // Additional Lv 4+ feats & Epic Boons
-    weapons: ["Quickblade", "Saber", "Plasma Pistol", "Repeating Laser"],
+    fightingStyles: [],
+    weaponMasteries: [],
+    classOptions: [],
+    feats: [],
+    weapons: [],
     poweredWeapons: true,
-    armor: "Light Armor",
-    armorMods: ["Composite Weave"],
+    armor: "None",
+    armorMods: [],
     shield: false,
     acOverride: "",
     initBonus: 0,
-    galacticNotes: 575,
+    galacticNotes: 0,
     lifestyle: "Modest (₵1,500/mo)",
-    vehicles: ["Light Planetary", "Standard Starfighter"],
-    languages: ["Common", "Zoic", "Smuggler's Slang"],
-    tools: "Game Set",
-    gear: ["4 Power Cells", "Outrunner's Pack", "Breath Mask", "Flashlight", "Med Pack", "Trekking Clothes"],
+    vehicles: [],
+    languages: ["Common"],
+    tools: "",
+    gear: [],
     magicItems: [],
     cantrips: [],
     preparedSpells: [],
-    factionRep: { "Galactic Bounty Guild": "Neutral (0)", "Argonauts": "Friendly (+1)" },
+    factionRep: {},
     appearance: "",
     personality: "",
     allies: "",
     notes: "",
     customActions: [],
-    levelLog: ["Lv 1: Created Soldier (Mercenary / Saurian)."],
+    levelLog: [],
     history: []
   };
 }
 
 let state = {
-  char: createDefaultCharacter(),
-  mode: "wizard", // "wizard" | "sheet"
+  char: createBlankCharacter(),
   wizardStep: 0,
-  sheetTab: "actions", // "actions" | "spells" | "features" | "gear"
-  spellFilterLv: "all",
-  spellSearch: "",
-  advMode: "normal",
-  rollLog: [],
-  rollDrawerOpen: true,
-  levelModal: null, // null or modal working state
+  levelModal: null,
   toast: ""
 };
 
 // ============================================================================
-// DERIVED STATS ENGINE
+// DERIVED STATS ENGINE (SAFE FOR BLANK/PARTIAL CHARACTERS)
 // ============================================================================
 function computeDerived(ch) {
-  const cls = GAME_DATA.classes[ch.className] || GAME_DATA.classes.Soldier;
-  const sp = GAME_DATA.species[ch.species] || GAME_DATA.species["Stardust Human"];
-  const bg = GAME_DATA.backgrounds[ch.background] || GAME_DATA.backgrounds.Mercenary;
-  const sub = ch.subclass && cls.subclasses ? cls.subclasses[ch.subclass] : null;
+  const cls = ch.className ? (GAME_DATA.classes[ch.className] || null) : null;
+  const sp = ch.species ? (GAME_DATA.species[ch.species] || null) : null;
+  const bg = ch.background ? (GAME_DATA.backgrounds[ch.background] || null) : null;
+  const sub = (cls && ch.subclass && cls.subclasses) ? (cls.subclasses[ch.subclass] || null) : null;
   const lv = Math.max(1, Math.min(20, Number(ch.level) || 1));
   const pb = pbForLevel(lv);
+  const hitDie = cls ? cls.hitDie : 8;
 
   // Final ability scores
   const scores = {};
   const mods = {};
   for (const ab of ABILITIES) {
     let val = (Number(ch.baseStats[ab]) || 10) + (Number(ch.bgBonuses[ab]) || 0) + (Number(ch.asiBonuses[ab]) || 0);
-    // Capstone boosts at level 20
     if (lv >= 20 && ch.className === "Disciple" && (ab === "Dex" || ab === "Wis")) val = Math.min(30, val + 4);
     if (lv >= 20 && ch.className === "Juggernaut" && (ab === "Str" || ab === "Con")) val = Math.min(25, val + 4);
     if (lv >= 20 && ch.className === "Machinist" && ab === "Int") val += 2;
@@ -498,13 +402,16 @@ function computeDerived(ch) {
   }
 
   // Primary & Spellcasting Ability
-  const primary = cls.primaryAbilityChoice ? (ch.primaryAbility || cls.primaryAbilityChoice[0]) : (cls.primaryAbility ? cls.primaryAbility[0] : "Str");
-  let spellAb = cls.spellAbility === "PRIMARY" ? primary : (cls.spellAbility || null);
+  let primary = "Str";
+  if (cls) {
+    primary = cls.primaryAbilityChoice ? (ch.primaryAbility || cls.primaryAbilityChoice[0]) : (cls.primaryAbility ? cls.primaryAbility[0] : "Str");
+  }
+  const spellAb = cls ? (cls.spellAbility === "PRIMARY" ? primary : (cls.spellAbility || null)) : null;
   const spellMod = spellAb ? mods[spellAb] : 0;
   const spellDC = spellAb ? 8 + pb + spellMod : null;
   const spellAtk = spellAb ? pb + spellMod : null;
 
-  // All feats (Origin + Human bonus + Lv 4+ feats)
+  // All feats
   const allFeats = [];
   if (ch.originFeat) allFeats.push(ch.originFeat);
   if (ch.species === "Stardust Human" && ch.humanOriginFeat) allFeats.push(ch.humanOriginFeat);
@@ -513,19 +420,23 @@ function computeDerived(ch) {
 
   // Hit Points
   const conMod = mods.Con;
-  const rolls = ch.hpRolls || [cls.hitDie];
+  const rolls = ch.hpRolls || [];
   let maxHp = 0;
-  for (let i = 0; i < lv; i++) {
-    const baseRoll = i === 0 ? cls.hitDie : (rolls[i] !== undefined ? Number(rolls[i]) : Math.floor(cls.hitDie / 2) + 1);
-    maxHp += Math.max(1, baseRoll + conMod);
+  if (cls) {
+    for (let i = 0; i < lv; i++) {
+      const baseRoll = i === 0 ? hitDie : (rolls[i] !== undefined ? Number(rolls[i]) : Math.floor(hitDie / 2) + 1);
+      maxHp += Math.max(1, baseRoll + conMod);
+    }
+    if (ch.species === "Saurian" && (ch.speciesSubChoice || "").startsWith("Rockhide")) maxHp += lv;
+    if (ch.className === "Esper" && ch.subclass === "Symbiote" && lv >= 3) maxHp += 3 + (lv - 3);
+    if (hasFeat("Tough")) maxHp += lv * 2;
   }
-  if (ch.species === "Saurian" && (ch.speciesSubChoice || "").startsWith("Rockhide")) maxHp += lv;
-  if (ch.className === "Esper" && ch.subclass === "Symbiote" && lv >= 3) maxHp += 3 + (lv - 3);
-  if (hasFeat("Tough")) maxHp += lv * 2;
 
   // Saving Throws
   const saveProfs = new Set();
-  for (const s of (cls.saves || [])) saveProfs.add(s === "PRIMARY" ? primary : s);
+  if (cls) {
+    for (const s of (cls.saves || [])) saveProfs.add(s === "PRIMARY" ? primary : s);
+  }
   if (ch.className === "Disciple" && lv >= 14) ABILITIES.forEach(a => saveProfs.add(a));
   if (ch.className === "Scoundrel" && lv >= 15) { saveProfs.add("Wis"); saveProfs.add("Cha"); }
   for (const s of (ch.extraSaves || [])) saveProfs.add(s);
@@ -542,7 +453,7 @@ function computeDerived(ch) {
   for (const s of (ch.bgSkills || [])) profSkills.add(s);
   if (ch.bgTechSkill) profSkills.add(ch.bgTechSkill);
   if (ch.speciesSkill) profSkills.add(ch.speciesSkill);
-  for (const s of (sp.fixedSkills || [])) profSkills.add(s);
+  if (sp) for (const s of (sp.fixedSkills || [])) profSkills.add(s);
   for (const s of (ch.extraSkills || [])) profSkills.add(s);
   if (ch.species === "Saurian" && (ch.speciesSubChoice || "").startsWith("Quickclaw")) profSkills.add("Stealth");
   if (ch.className === "Gridrunner" && lv >= 2) profSkills.add("Computers");
@@ -557,7 +468,7 @@ function computeDerived(ch) {
   const hasImprovise = ch.className === "Icon" && lv >= 2;
   const skills = {};
   for (const [key, name, ab] of SKILLS) {
-    let tier = "◇"; // none
+    let tier = "◇";
     let bonus = mods[ab];
     if (expSkills.has(name) && profSkills.has(name)) {
       tier = "❖";
@@ -579,7 +490,6 @@ function computeDerived(ch) {
   const armorDexMod = useIntArmor ? mods.Int : (useWisArmor ? mods.Wis : mods.Dex);
   let ac = arm.base + (arm.dexCap > 0 ? Math.min(armorDexMod, arm.dexCap) : 0);
 
-  // Unarmored formulas
   if (arm.cat === "None") {
     const candidates = [10 + armorDexMod];
     if (ch.className === "Disciple" && !ch.shield) candidates.push(10 + mods.Dex + mods.Wis);
@@ -600,18 +510,18 @@ function computeDerived(ch) {
   if (ch.acOverride !== "" && ch.acOverride !== null && !isNaN(Number(ch.acOverride))) ac = Number(ch.acOverride);
 
   // Speed
-  let speed = sp.speed || 30;
+  let speed = sp ? (sp.speed || 30) : 30;
   if (ch.species === "Bitling" && (ch.speciesSubChoice || "").startsWith("Swift")) speed = 40;
   if (ch.species === "Laika" && (ch.speciesSubChoice || "").startsWith("Seeker")) speed = 35;
   if (hasFeat("Airy Origin")) speed += 5;
   if (hasFeat("Trailblazer")) speed += 5;
-  if (ch.className === "Disciple" && arm.cat === "None" && !ch.shield) speed += getTieredValue(cls.speedBonus, lv, 0);
+  if (cls && ch.className === "Disciple" && arm.cat === "None" && !ch.shield) speed += getTieredValue(cls.speedBonus, lv, 0);
   if (ch.className === "Juggernaut" && lv >= 5 && arm.cat !== "Heavy") speed += 10;
   if (ch.className === "Tracer" && lv >= 6 && (arm.cat !== "Heavy" || ch.subclass === "Powertech")) speed += 10;
   if (ch.className === "Scoundrel" && ch.subclass === "Echo" && lv >= 3) speed += 10;
   if (ch.className === "Esper" && ch.subclass === "Symbiote" && lv >= 18) speed += 20;
 
-  let otherSpeeds = sp.otherSpeeds || "";
+  let otherSpeeds = sp ? (sp.otherSpeeds || "") : "";
   if (ch.className === "Tracer" && lv >= 6) otherSpeeds = [otherSpeeds, `Climb ${speed} ft.`, `Swim ${speed} ft.`].filter(Boolean).join(", ");
   if (ch.species === "Saurian" && (ch.speciesSubChoice || "").startsWith("Skywing")) otherSpeeds = `Fly ${speed} ft. (Light/No armor)`;
   if (ch.species === "Saurian" && (ch.speciesSubChoice || "").startsWith("Deepfin")) otherSpeeds = `Swim ${speed} ft.`;
@@ -626,47 +536,52 @@ function computeDerived(ch) {
   if (hasFeat("Sharp Watcher") || hasFeat("Alert")) initBonus += pb;
 
   // Spell Slots
-  let spellSlots = []; // array of { level, max }
-  if (cls.casterType === "occult") {
-    const pair = cls.occultSlots[String(lv)] || cls.occultSlots[lv] || [1, 1];
-    spellSlots = [{ level: pair[1], max: pair[0], label: `Occult Lv ${pair[1]} (SR)` }];
-  } else if (cls.slots) {
-    const arr = cls.slots[String(lv)] || cls.slots[lv] || [];
-    spellSlots = arr.map((cnt, idx) => ({ level: idx + 1, max: cnt, label: `Level ${idx + 1}` }));
+  let spellSlots = [];
+  if (cls) {
+    if (cls.casterType === "occult") {
+      const pair = cls.occultSlots[String(lv)] || cls.occultSlots[lv] || [1, 1];
+      spellSlots = [{ level: pair[1], max: pair[0], label: `Occult Lv ${pair[1]} (SR)` }];
+    } else if (cls.slots) {
+      const arr = cls.slots[String(lv)] || cls.slots[lv] || [];
+      spellSlots = arr.map((cnt, idx) => ({ level: idx + 1, max: cnt, label: `Level ${idx + 1}` }));
+    }
   }
 
-  // Max spell level castable
   const maxSpellLevel = spellSlots.length ? Math.max(...spellSlots.map(s => s.level)) : 0;
-  const cantripCap = getTieredValue(cls.cantrips, lv, 0)
+  const cantripCap = (cls ? getTieredValue(cls.cantrips, lv, 0) : 0)
     + (ch.className === "Machinist" && ch.lv1ClassChoice === "Hypertech" ? 2 : 0)
     + (ch.className === "Oracle" && (ch.lv1ClassChoice || "").startsWith("Seer") ? 1 : 0)
     + (ch.className === "Primalist" && (ch.lv1ClassChoice || "").startsWith("Naturalist") ? 1 : 0);
-  const preparedCap = getTieredValue(cls.prepared, lv, 0);
+  const preparedCap = cls ? getTieredValue(cls.prepared, lv, 0) : 0;
 
   // Class Resource Max
   let resourceMax = 0;
   const strMod = mods.Str, dexMod = mods.Dex, intMod = mods.Int, wisMod = mods.Wis, chaMod = mods.Cha;
-  if (cls.casterType === "occult") {
-    resourceMax = spellSlots[0] ? spellSlots[0].max : 1;
-  } else if (cls.resourceFormula) {
-    try {
-      const fn = new Function("level", "pb", "strMod", "dexMod", "conMod", "intMod", "wisMod", "chaMod", `return (${cls.resourceFormula});`);
-      resourceMax = Number(fn(lv, pb, strMod, dexMod, conMod, intMod, wisMod, chaMod)) || 0;
-    } catch (e) { resourceMax = 0; }
+  if (cls) {
+    if (cls.casterType === "occult") {
+      resourceMax = spellSlots[0] ? spellSlots[0].max : 1;
+    } else if (cls.resourceFormula) {
+      try {
+        const fn = new Function("level", "pb", "strMod", "dexMod", "conMod", "intMod", "wisMod", "chaMod", `return (${cls.resourceFormula});`);
+        resourceMax = Number(fn(lv, pb, strMod, dexMod, conMod, intMod, wisMod, chaMod)) || 0;
+      } catch (e) { resourceMax = 0; }
+    }
   }
 
   // Unlocked Class & Subclass Features
   const unlockedFeatures = [];
-  for (let l = 1; l <= lv; l++) {
-    const fList = cls.features[String(l)] || cls.features[l] || [];
-    for (const f of fList) unlockedFeatures.push({ level: l, source: cls.name, ...f });
-    if (sub && sub.features) {
-      const sfList = sub.features[String(l)] || sub.features[l] || [];
-      for (const f of sfList) unlockedFeatures.push({ level: l, source: ch.subclass, ...f });
+  if (cls) {
+    for (let l = 1; l <= lv; l++) {
+      const fList = cls.features[String(l)] || cls.features[l] || [];
+      for (const f of fList) unlockedFeatures.push({ level: l, source: cls.name, ...f });
+      if (sub && sub.features) {
+        const sfList = sub.features[String(l)] || sub.features[l] || [];
+        for (const f of sfList) unlockedFeatures.push({ level: l, source: ch.subclass, ...f });
+      }
     }
   }
 
-  // Always-prepared spells (Subclass + Species innate)
+  // Always-prepared spells
   const alwaysPrepared = [];
   if (sub && sub.spells) {
     for (let l = 1; l <= lv; l++) {
@@ -674,7 +589,7 @@ function computeDerived(ch) {
       for (const sn of sList) if (!alwaysPrepared.includes(sn)) alwaysPrepared.push(sn);
     }
   }
-  if (sp.innateSpells) {
+  if (sp && sp.innateSpells) {
     for (let l = 1; l <= lv; l++) {
       const sList = sp.innateSpells[String(l)] || sp.innateSpells[l] || [];
       for (const sn of sList) if (!alwaysPrepared.includes(sn)) alwaysPrepared.push(sn);
@@ -685,7 +600,7 @@ function computeDerived(ch) {
   if (ch.className === "Enforcer" && lv >= 5 && !alwaysPrepared.includes("Relentless Ride")) alwaysPrepared.push("Relentless Ride");
 
   // Resistances
-  const resistances = new Set(sp.resistances || []);
+  const resistances = new Set(sp ? (sp.resistances || []) : []);
   if (hasFeat("Blazing Origin")) resistances.add("Fire");
   if (hasFeat("Frozen Origin")) resistances.add("Cold");
   if (hasFeat("Awakened Mind Origin")) resistances.add("Psychic");
@@ -712,7 +627,6 @@ function computeDerived(ch) {
       name: wName,
       range: w.range,
       attack: signed(atkBonus),
-      atkNum: atkBonus,
       damage: `${useDmg}${dmgMod !== 0 ? signed(dmgMod) : ""}`,
       type: w.type,
       mastery: w.mastery,
@@ -724,13 +638,13 @@ function computeDerived(ch) {
 
   // Senses
   const sensesList = [];
-  if (sp.senses) sensesList.push(sp.senses);
+  if (sp && sp.senses) sensesList.push(sp.senses);
   if (ch.species === "Saurian" && (ch.speciesSubChoice || "").startsWith("Deepfin")) sensesList.push("Darkvision 60 ft.");
   if (ch.className === "Tracer" && lv >= 18) sensesList.push("Blindsight 30 ft.");
   if (hasFeat("Frozen Origin")) sensesList.push("Tremorsense 60 ft. (snow/ice)");
 
   return {
-    cls, sp, bg, sub, lv, pb, scores, mods, primary,
+    cls, sp, bg, sub, lv, pb, hitDie, scores, mods, primary,
     spellAb, spellMod, spellDC, spellAtk, allFeats,
     maxHp, saves, skills, ac, speed, otherSpeeds, initBonus,
     spellSlots, maxSpellLevel, cantripCap, preparedCap,
@@ -741,8 +655,8 @@ function computeDerived(ch) {
     passivePerception: 10 + skills.perception.bonus,
     passiveInvestigation: 10 + skills.investigation.bonus,
     passiveInsight: 10 + skills.insight.bonus,
-    optionCap: cls.choicePool ? getTieredValue(cls.choicePool.counts, lv, 0) : 0,
-    masteryCap: cls.weaponMasteryCount ? getTieredValue(cls.weaponMasteryCount, lv, 0) : 0
+    optionCap: (cls && cls.choicePool) ? getTieredValue(cls.choicePool.counts, lv, 0) : 0,
+    masteryCap: (cls && cls.weaponMasteryCount) ? getTieredValue(cls.weaponMasteryCount, lv, 0) : 0
   };
 }
 
@@ -781,10 +695,10 @@ function buildAtlasMarkdown(ch) {
   lines.push("statblock: true");
   lines.push("atlas-template: neon-odyssey-pc-k7m2x9");
   lines.push(`name: ${yamlScalar(ch.name || "Unnamed Outrunner")}`);
-  lines.push(`species: ${yamlScalar(ch.species)}`);
-  lines.push(`homeworld: ${yamlScalar(ch.homeworld)}`);
-  lines.push(`background: ${yamlScalar(ch.background)}`);
-  lines.push(`class: ${yamlScalar(ch.className)}`);
+  if (ch.species) lines.push(`species: ${yamlScalar(ch.species)}`);
+  if (ch.homeworld) lines.push(`homeworld: ${yamlScalar(ch.homeworld)}`);
+  if (ch.background) lines.push(`background: ${yamlScalar(ch.background)}`);
+  if (ch.className) lines.push(`class: ${yamlScalar(ch.className)}`);
   if (ch.subclass) lines.push(`subclass: ${yamlScalar(ch.subclass)}`);
   lines.push(`level: ${d.lv}`);
   lines.push(`xp: ${Number(ch.xp) || 0}`);
@@ -795,30 +709,25 @@ function buildAtlasMarkdown(ch) {
   lines.push(`speed: ${d.speed}`);
   if (d.otherSpeeds) lines.push(`other_speeds: ${yamlScalar(d.otherSpeeds)}`);
   lines.push(`pb: ${d.pb}`);
-  lines.push(`hp: ${d.maxHp}`);
+  lines.push(`hp: ${d.maxHp || 1}`);
   lines.push(`temp_hp: ${Number(ch.tempHp) || 0}`);
   lines.push(`ammo: ${Number(ch.ammoMax) || 25}`);
   if (d.resourceMax > 0) lines.push(`resource: ${d.resourceMax}`);
-  lines.push(`hit_dice: ${yamlScalar(`${d.lv}d${d.cls.hitDie}`)}`);
+  lines.push(`hit_dice: ${yamlScalar(`${d.lv}d${d.hitDie}`)}`);
   lines.push(`hit_dice_spent: ${Number(ch.hitDiceUsed) || 0}`);
 
-  // Counters
-  lines.push(yamlListOfObjects("hit_dice_pool", [{ name: `d${d.cls.hitDie} Hit Dice`, max: d.lv, used: Number(ch.hitDiceUsed) || 0 }]).trimEnd());
+  lines.push(yamlListOfObjects("hit_dice_pool", [{ name: `d${d.hitDie} Hit Dice`, max: d.lv, used: Number(ch.hitDiceUsed) || 0 }]).trimEnd());
   lines.push(yamlListOfObjects("heroic_inspiration", [{ name: "Inspiration", max: 1, used: ch.heroicInspiration ? 0 : 1 }]).trimEnd());
   lines.push(yamlListOfObjects("death_save_success", [{ name: "Success", max: 3, used: 3 - (ch.deathSaves.success || 0) }]).trimEnd());
   lines.push(yamlListOfObjects("death_save_failure", [{ name: "Failure", max: 3, used: 3 - (ch.deathSaves.failure || 0) }]).trimEnd());
   lines.push(yamlListOfObjects("exhaustion", [{ name: "Exhaustion", max: 6, used: 6 - (ch.exhaustion || 0) }]).trimEnd());
 
-  // Stats array [STR, DEX, CON, INT, WIS, CHA]
   lines.push("stats:");
   for (const ab of ABILITIES) lines.push(`  - ${d.scores[ab]}`);
 
-  // Saves
   for (const ab of ABILITIES) {
     lines.push(`${ab.toLowerCase()}_save_prof: ${yamlScalar(d.saves[ab].prof ? "◆" : "◇")}`);
   }
-
-  // All 20 Skills (incl. Computers & Technology)
   for (const [key] of SKILLS) {
     lines.push(`${key}_prof: ${yamlScalar(d.skills[key].tier)}`);
   }
@@ -827,23 +736,24 @@ function buildAtlasMarkdown(ch) {
   lines.push(`passive_investigation: ${d.passiveInvestigation}`);
   lines.push(`passive_insight: ${d.passiveInsight}`);
   if (d.senses) lines.push(`senses: ${yamlScalar(d.senses)}`);
-  lines.push(`languages: ${yamlScalar((ch.languages || ["Common"]).join(", "))}`);
+  lines.push(`languages: ${yamlScalar((ch.languages && ch.languages.length ? ch.languages : ["Common"]).join(", "))}`);
   if (d.resistances.length) lines.push(`damage_resistances: ${yamlScalar(d.resistances.join(", "))}`);
-  lines.push(`armor_training: ${yamlScalar(d.cls.armor)}`);
-  lines.push(`weapon_proficiencies: ${yamlScalar(d.cls.weapons)}`);
-  lines.push(`tool_proficiencies: ${yamlScalar([d.cls.tools !== "None" ? d.cls.tools : "", ch.tools].filter(Boolean).join(", ") || "None")}`);
-  lines.push(`vehicle_proficiencies: ${yamlScalar((ch.vehicles || []).join(", "))}`);
+  if (d.cls) {
+    lines.push(`armor_training: ${yamlScalar(d.cls.armor)}`);
+    lines.push(`weapon_proficiencies: ${yamlScalar(d.cls.weapons)}`);
+  }
+  const toolStr = [d.cls && d.cls.tools !== "None" ? d.cls.tools : "", ch.tools].filter(Boolean).join(", ");
+  if (toolStr) lines.push(`tool_proficiencies: ${yamlScalar(toolStr)}`);
+  if ((ch.vehicles || []).length) lines.push(`vehicle_proficiencies: ${yamlScalar(ch.vehicles.join(", "))}`);
 
-  // Weapon Masteries
   const wmEntries = (ch.weaponMasteries || []).map(wn => {
     const w = GAME_DATA.weapons[wn];
     return { name: wn, text: w ? `${w.mastery} Mastery (${w.props})` : "Weapon Mastery" };
   });
   if (wmEntries.length) lines.push(yamlListOfObjects("weapon_mastery", wmEntries).trimEnd());
 
-  // Class Resources counter
   const resRows = [];
-  if (d.resourceMax > 0 && d.cls.resourceName) {
+  if (d.cls && d.resourceMax > 0 && d.cls.resourceName) {
     resRows.push({ name: d.cls.resourceName, max: d.resourceMax, used: Number(ch.classPoolUsed) || 0 });
   }
   if (ch.className === "Soldier" && d.lv >= 2) {
@@ -854,7 +764,6 @@ function buildAtlasMarkdown(ch) {
   }
   if (resRows.length) lines.push(yamlListOfObjects("class_resources", resRows).trimEnd());
 
-  // Actions (Weapons + Custom Actions)
   const actEntries = d.weaponAttacks.map(w => ({
     name: w.name,
     range: w.range,
@@ -867,24 +776,23 @@ function buildAtlasMarkdown(ch) {
   for (const ca of (ch.customActions || [])) actEntries.push(ca);
   if (actEntries.length) lines.push(yamlListOfObjects("actions", actEntries).trimEnd());
 
-  // Features & Traits
   const cfEntries = d.unlockedFeatures.map(f => ({
     name: `${f.name} (${f.source} Lv ${f.level})`,
     text: f.desc
   }));
-  if (ch.lv1ClassChoice) cfEntries.unshift({ name: d.cls.lv1Choice ? d.cls.lv1Choice.label : "Specialty", text: ch.lv1ClassChoice });
+  if (d.cls && ch.lv1ClassChoice) cfEntries.unshift({ name: d.cls.lv1Choice ? d.cls.lv1Choice.label : "Specialty", text: ch.lv1ClassChoice });
   if (ch.subclassSubChoice && d.sub && d.sub.subChoice) cfEntries.push({ name: d.sub.subChoice.label, text: ch.subclassSubChoice });
   for (const fs of (ch.fightingStyles || [])) {
     const fObj = GAME_DATA.classOptions.fighting_styles.find(x => x.name === fs);
     cfEntries.push({ name: `Fighting Style: ${fs}`, text: fObj ? fObj.desc : fs });
   }
   for (const opt of (ch.classOptions || [])) {
-    cfEntries.push({ name: `${d.cls.choicePool ? d.cls.choicePool.label : "Option"}: ${opt}`, text: "Selected class option." });
+    cfEntries.push({ name: `${d.cls && d.cls.choicePool ? d.cls.choicePool.label : "Option"}: ${opt}`, text: "Selected class option." });
   }
   if (cfEntries.length) lines.push(yamlListOfObjects("class_features", cfEntries).trimEnd());
 
-  const spEntries = (d.sp.traits || []).map(t => ({ name: t.name, text: t.desc }));
-  if (ch.speciesSubChoice && d.sp.subChoice) spEntries.push({ name: d.sp.subChoice.label, text: ch.speciesSubChoice });
+  const spEntries = d.sp ? (d.sp.traits || []).map(t => ({ name: t.name, text: t.desc })) : [];
+  if (ch.speciesSubChoice && d.sp && d.sp.subChoice) spEntries.push({ name: d.sp.subChoice.label, text: ch.speciesSubChoice });
   if (spEntries.length) lines.push(yamlListOfObjects("species_traits", spEntries).trimEnd());
 
   const featEntries = d.allFeats.map(fn => {
@@ -893,7 +801,6 @@ function buildAtlasMarkdown(ch) {
   });
   if (featEntries.length) lines.push(yamlListOfObjects("feats", featEntries).trimEnd());
 
-  // Spellcasting & Native Atlas Online Cantrips / Level 1–9 Tabs
   if (d.spellAb || ch.cantrips.length || ch.preparedSpells.length || d.alwaysPrepared.length) {
     const effAb = d.spellAb || "Int";
     const effMod = d.mods[effAb];
@@ -901,7 +808,7 @@ function buildAtlasMarkdown(ch) {
     lines.push(`spellcasting_ability: ${effAb}`);
     lines.push(`spell_save_dc: ${8 + d.pb + effMod}`);
     lines.push(`spell_attack_bonus: ${effAtk}`);
-    if (d.cls.spellFocus) lines.push(`spellcasting_focus: ${yamlScalar(d.cls.spellFocus)}`);
+    if (d.cls && d.cls.spellFocus) lines.push(`spellcasting_focus: ${yamlScalar(d.cls.spellFocus)}`);
 
     if (d.spellSlots.length) {
       const slotRows = d.spellSlots.map(s => ({
@@ -938,7 +845,6 @@ function buildAtlasMarkdown(ch) {
     }
   }
 
-  // Equipment, Currency & Factions
   lines.push(`galactic_notes: ${Number(ch.galacticNotes) || 0}`);
   lines.push(`lifestyle: ${yamlScalar(ch.lifestyle || "Modest (₵1,500/mo)")}`);
 
@@ -961,9 +867,7 @@ function buildAtlasMarkdown(ch) {
   for (const g of (ch.gear || [])) eqEntries.push({ name: g, qty: 1, text: "Outrunning gear" });
   if (eqEntries.length) lines.push(yamlListOfObjects("equipment", eqEntries).trimEnd());
 
-  if ((ch.magicItems || []).length) {
-    lines.push(yamlListOfObjects("magic_items", ch.magicItems).trimEnd());
-  }
+  if ((ch.magicItems || []).length) lines.push(yamlListOfObjects("magic_items", ch.magicItems).trimEnd());
 
   const facEntries = Object.entries(ch.factionRep || {}).filter(([, v]) => v);
   if (facEntries.length) {
@@ -977,17 +881,18 @@ function buildAtlasMarkdown(ch) {
   if (ch.notes) lines.push(`notes_2: ${yamlScalar(ch.notes)}`);
   lines.push("---");
   lines.push("");
-  lines.push(`# ${ch.name || "Unnamed Outrunner"} — Level ${d.lv} ${ch.species} ${ch.className}${ch.subclass ? ` (${ch.subclass})` : ""}`);
-  lines.push("");
-  lines.push("## Progression Log");
-  for (const entry of (ch.levelLog || [])) lines.push(`- ${entry}`);
+  lines.push(`# ${ch.name || "Unnamed Outrunner"}${ch.className ? ` — Level ${d.lv} ${ch.species || ""} ${ch.className}${ch.subclass ? ` (${ch.subclass})` : ""}` : ""}`);
+  if ((ch.levelLog || []).length) {
+    lines.push("");
+    lines.push("## Progression Log");
+    for (const entry of ch.levelLog) lines.push(`- ${entry}`);
+  }
   if (ch.notes) {
     lines.push("");
     lines.push("## Character Notes");
     lines.push(ch.notes);
   }
   lines.push("");
-  // Round-trip state block (hidden in Obsidian Reading View & Atlas Online; keeps history trimmed for compact file)
   const exportState = Object.assign({}, ch, { history: [] });
   lines.push("<!-- NEON_ODYSSEY_BUILDER_STATE");
   lines.push(JSON.stringify(exportState));
@@ -996,19 +901,16 @@ function buildAtlasMarkdown(ch) {
 }
 
 function importFromFileText(text) {
-  // 1. Try JSON directly
   const trimmed = text.trim();
   if (trimmed.startsWith("{")) {
     const parsed = JSON.parse(trimmed);
-    return Object.assign(createDefaultCharacter(), parsed);
+    return Object.assign(createBlankCharacter(), parsed);
   }
-  // 2. Try embedded HTML comment inside Atlas VTT .md file
   const m = text.match(/<!--\s*NEON_ODYSSEY_BUILDER_STATE\s*([\s\S]*?)-->/);
   if (!m) throw new Error("No Neon Odyssey Builder state block found in this file. Export a .md or .json from this app first.");
   const parsed = JSON.parse(m[1].trim());
-  const merged = Object.assign(createDefaultCharacter(), parsed);
+  const merged = Object.assign(createBlankCharacter(), parsed);
 
-  // Sync back simple scalar edits made inside Obsidian/Atlas VTT frontmatter
   const fmMatch = text.match(/^---\r?\n([\s\S]*?)\r?\n---/);
   if (fmMatch) {
     const fm = fmMatch[1];
@@ -1033,42 +935,30 @@ function showToast(msg) {
   window._toastTimer = setTimeout(() => { state.toast = ""; render(); }, 3400);
 }
 
-function addRoll(label, expr) {
-  const res = parseDiceAndRoll(expr, expr.includes("1d20") ? state.advMode : "normal");
-  state.rollLog.unshift({
-    label, expr,
-    total: res.total,
-    detail: res.detail,
-    isCrit: res.isCrit,
-    isFumble: res.isFumble,
-    time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-  });
-  if (state.rollLog.length > 20) state.rollLog.pop();
-  state.rollDrawerOpen = true;
-  render();
-}
-
 function applyClassPackage(pkgIdx) {
   const ch = state.char;
   const cls = GAME_DATA.classes[ch.className];
   if (!cls || !cls.startingPackages[pkgIdx]) return;
   const pkg = cls.startingPackages[pkgIdx];
   const bg = GAME_DATA.backgrounds[ch.background];
-  ch.weapons = [...(pkg.weapons || []), ...((bg && bg.weapons) || [])];
-  ch.weapons = Array.from(new Set(ch.weapons));
+  ch.weapons = Array.from(new Set([...(pkg.weapons || []), ...((bg && bg.weapons) || [])]));
   ch.armor = pkg.armor || "None";
   ch.armorMods = [...(pkg.armorMods || [])];
   ch.shield = !!pkg.shield;
   ch.galacticNotes = (pkg.notes || 0) + (bg ? (bg.notes || 0) : 0);
   ch.gear = Array.from(new Set([...(pkg.gear || []), ...((bg && bg.gear) || [])]));
   const firstRanged = ch.weapons.map(w => GAME_DATA.weapons[w]).find(w => w && w.ammo);
-  if (firstRanged) { ch.ammo = firstRanged.ammo; ch.ammoMax = firstRanged.ammo; }
-  showToast(`Applied ${cls.name} ${pkg.name} + ${ch.background} background gear.`);
+  if (firstRanged) ch.ammoMax = firstRanged.ammo;
+  showToast(`Applied ${cls.name} ${pkg.name}${bg ? ` + ${ch.background} gear` : ""}.`);
   render();
 }
 
 function openLevelUpModal() {
   const ch = state.char;
+  if (!ch.className || !GAME_DATA.classes[ch.className]) {
+    showToast("Select a Class in Step 3 before leveling up.");
+    return;
+  }
   if (ch.level >= 20) { showToast("Already at maximum Level 20!"); return; }
   const d = computeDerived(ch);
   const newLv = ch.level + 1;
@@ -1112,7 +1002,7 @@ function openLevelUpModal() {
     subclassSubChoice: "",
     needsSubclass,
     needsAsi,
-    asiType: "plus2", // "plus2" | "plus11" | "feat"
+    asiType: "plus2",
     asiAb1: d.primary || "Str",
     asiAb2: "Con",
     featPick: Object.keys(GAME_DATA.feats)[0],
@@ -1134,7 +1024,6 @@ function openLevelUpModal() {
     newSpells: [],
     newMaxSpellLv
   };
-  // Pre-fill default subclassSubChoice
   const subObj = cls.subclasses[state.levelModal.subclass];
   if (subObj && subObj.subChoice) state.levelModal.subclassSubChoice = subObj.subChoice.options[0];
   render();
@@ -1145,13 +1034,13 @@ function confirmLevelUp() {
   if (!lm) return;
   const ch = state.char;
   const cls = GAME_DATA.classes[ch.className];
+  if (!cls) return;
 
-  // Push deep snapshot to history (cap at 20 snapshots)
   const snap = JSON.parse(JSON.stringify(Object.assign({}, ch, { history: [] })));
   ch.history = [...(ch.history || []), snap].slice(-20);
 
-  // Advance level & HP roll
   ch.level = lm.newLv;
+  if (!ch.hpRolls.length) ch.hpRolls.push(cls.hitDie);
   while (ch.hpRolls.length < lm.newLv - 1) ch.hpRolls.push(Math.floor(cls.hitDie / 2) + 1);
   ch.hpRolls[lm.newLv - 1] = Math.max(1, Number(lm.hpRoll) || (Math.floor(cls.hitDie / 2) + 1));
 
@@ -1176,7 +1065,6 @@ function confirmLevelUp() {
       logParts.push(`ASI: +1 ${lm.asiAb1}, +1 ${lm.asiAb2}`);
     } else if (lm.asiType === "feat" && lm.featPick) {
       if (!ch.feats.includes(lm.featPick)) ch.feats.push(lm.featPick);
-      // Neon Odyssey rule: Origin feats at Lv 4+ grant +1 ability score (and General feats grant +1 too)
       if (lm.featBonusAb) ch.asiBonuses[lm.featBonusAb] = (ch.asiBonuses[lm.featBonusAb] || 0) + 1;
       logParts.push(`Feat: ${lm.featPick} (+1 ${lm.featBonusAb})`);
     }
@@ -1196,10 +1084,8 @@ function confirmLevelUp() {
   ch.levelLog = [...(ch.levelLog || []), logParts.join(" · ")];
 
   const newDerived = computeDerived(ch);
-  ch.currentHp = newDerived.maxHp;
   state.levelModal = null;
-  state.mode = "sheet";
-  showToast(`Leveled up to Level ${ch.level}! Max HP is now ${newDerived.maxHp}.`);
+  showToast(`Leveled up to Level ${ch.level}! Max HP is now ${newDerived.maxHp}. Click "Export Atlas VTT .md" to update your vault.`);
   render();
 }
 
@@ -1214,30 +1100,11 @@ function undoLevelUp() {
   render();
 }
 
-function doShortRest() {
-  const ch = state.char;
-  const d = computeDerived(ch);
-  ch.deathSaves = { success: 0, failure: 0 };
-  if (d.cls.casterType === "occult") ch.slotUsed = {};
-  if (d.cls.resourceRest === "short-rest") ch.classPoolUsed = 0;
-  else if (ch.classPoolUsed > 0 && ["Enforcer", "Juggernaut", "Machinist", "Oracle", "Primalist", "Soldier"].includes(ch.className)) {
-    ch.classPoolUsed = Math.max(0, ch.classPoolUsed - 1);
-  }
-  showToast("Short Rest completed (Death Saves cleared & Short-Rest features recharged).");
-  render();
-}
-
-function doLongRest() {
-  const ch = state.char;
-  const d = computeDerived(ch);
-  ch.currentHp = d.maxHp;
-  ch.tempHp = 0;
-  ch.deathSaves = { success: 0, failure: 0 };
-  ch.classPoolUsed = 0;
-  ch.slotUsed = {};
-  ch.hitDiceUsed = Math.max(0, ch.hitDiceUsed - Math.max(1, Math.ceil(d.lv / 2)));
-  if (ch.exhaustion > 0) ch.exhaustion -= 1;
-  showToast("Long Rest completed (HP, Spell Slots, and Class Resources restored).");
+function resetCharacter() {
+  if (!confirm("Clear all fields and start a blank character?")) return;
+  state.char = createBlankCharacter();
+  state.wizardStep = 0;
+  showToast("Cleared character sheet.");
   render();
 }
 
@@ -1252,37 +1119,7 @@ function downloadFile(filename, content, mime = "text/markdown;charset=utf-8") {
 }
 
 // ============================================================================
-// RENDERING HELPERS
-// ============================================================================
-function renderTopbar(d) {
-  const ch = state.char;
-  return `
-  <div class="topbar">
-    <div class="brand">
-      <div class="brand-logo">NO</div>
-      <div>
-        <h1>Neon Odyssey Builder</h1>
-        <span>Playtest 2 (v0.2.1) · Atlas VTT Character Creator</span>
-      </div>
-    </div>
-    <div class="top-actions">
-      <div class="mode-switch">
-        <button class="${state.mode === 'wizard' ? 'active' : ''}" onclick="setMode('wizard')">🛠 Wizard</button>
-        <button class="${state.mode === 'sheet' ? 'active' : ''}" onclick="setMode('sheet')">📄 Character Sheet</button>
-      </div>
-      <button class="btn-gold" onclick="openLevelUpModal()" ${ch.level >= 20 ? 'disabled' : ''}>
-        ⚡ Level Up (${ch.level} → ${Math.min(20, ch.level + 1)})
-      </button>
-      ${(ch.history && ch.history.length) ? `<button class="btn-sm" onclick="undoLevelUp()" title="Undo last level up">↩ Undo</button>` : ''}
-      <button class="btn-sm" onclick="triggerImport()">📥 Import .md / .json</button>
-      <button class="btn-cyan" onclick="exportAtlasMd()">📤 Export Atlas VTT .md</button>
-      <button class="btn-sm" onclick="exportJson()">💾 .json</button>
-    </div>
-  </div>`;
-}
-
-// ============================================================================
-// WIZARD VIEW (6 STEPS)
+// RENDERING
 // ============================================================================
 const WIZARD_STEPS = [
   "1. Species & World",
@@ -1290,11 +1127,57 @@ const WIZARD_STEPS = [
   "3. Class & Skills",
   "4. Ability Scores",
   "5. Gear & Weapons",
-  "6. Spells & Options"
+  "6. Spells & Export"
 ];
 
-function renderWizard(d) {
+function renderTopbar(d) {
   const ch = state.char;
+  const canLevel = !!d.cls && ch.level < 20;
+  return `
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-logo">NO</div>
+      <div>
+        <h1>Neon Odyssey Builder</h1>
+        <span>Playtest 2 (v0.2.1) · Atlas VTT Character Creator & Level-Up Tool</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn-gold" onclick="openLevelUpModal()" ${canLevel ? '' : 'disabled'} title="${d.cls ? 'Level up your character' : 'Select a Class in Step 3 first'}">
+        ⚡ Level Up${d.cls ? ` (${ch.level} → ${Math.min(20, ch.level + 1)})` : ""}
+      </button>
+      ${(ch.history && ch.history.length) ? `<button class="btn-sm" onclick="undoLevelUp()" title="Undo last level up">↩ Undo</button>` : ''}
+      <button class="btn-sm" onclick="resetCharacter()" title="Start a fresh blank character">🆕 Clear</button>
+      <button class="btn-sm" onclick="triggerImport()">📥 Import .md / .json</button>
+      <button class="btn-cyan" onclick="exportAtlasMd()">📤 Export Atlas VTT .md</button>
+      <button class="btn-sm" onclick="exportJson()">💾 .json</button>
+    </div>
+  </div>`;
+}
+
+function renderSummaryBar(d) {
+  const ch = state.char;
+  const title = ch.name ? esc(ch.name) : `<span class="muted">Unnamed Outrunner</span>`;
+  return `
+  <div class="summary-bar">
+    <div>
+      <strong id="summaryCharName" style="font-size:15px;">${title}</strong>
+      <span class="muted" style="margin-left:8px;">
+        ${ch.className ? `Level ${d.lv} ` : ""}${esc(ch.species || "No Species")}${ch.className ? ` · ${esc(ch.className)}${ch.subclass ? ` (${esc(ch.subclass)})` : ""}` : " · No Class"}${ch.background ? ` · ${esc(ch.background)}` : ""}
+      </span>
+    </div>
+    <div class="summary-pills">
+      <span class="badge badge-green">HP ${d.cls ? d.maxHp : "—"}</span>
+      <span class="badge badge-cyan">AC ${d.ac}</span>
+      <span class="badge">Init ${signed(d.initBonus)}</span>
+      <span class="badge">Speed ${d.speed} ft.</span>
+      <span class="badge badge-gold">PB ${signed(d.pb)}</span>
+      ${d.spellAb ? `<span class="badge badge-pink">${d.spellAb} DC ${d.spellDC} / ${signed(d.spellAtk)}</span>` : ""}
+    </div>
+  </div>`;
+}
+
+function renderWizard(d) {
   const stepper = `<div class="stepper">${WIZARD_STEPS.map((lbl, i) => `
     <button class="step-btn ${state.wizardStep === i ? 'active' : ''}" onclick="setStep(${i})">${lbl}</button>
   `).join("")}</div>`;
@@ -1310,6 +1193,7 @@ function renderWizard(d) {
   return `
   <div class="container">
     ${state.toast ? `<div class="notice">${esc(state.toast)}</div>` : ""}
+    ${renderSummaryBar(d)}
     ${stepper}
     ${body}
     <div class="flex-between" style="margin-top:12px;">
@@ -1317,7 +1201,7 @@ function renderWizard(d) {
       <div class="flex-row">
         ${state.wizardStep < 5
           ? `<button class="btn-primary" onclick="setStep(state.wizardStep + 1)">Next Step →</button>`
-          : `<button class="btn-primary" onclick="setMode('sheet')">Finish & Open Live Sheet →</button>`}
+          : `<button class="btn-cyan" onclick="exportAtlasMd()">📤 Export Atlas VTT .md →</button>`}
       </div>
     </div>
   </div>`;
@@ -1326,16 +1210,19 @@ function renderWizard(d) {
 function renderWizStep1(d) {
   const ch = state.char;
   const sp = d.sp;
-  const speciesOpts = Object.keys(GAME_DATA.species).sort().map(s => `<option value="${esc(s)}" ${ch.species === s ? 'selected' : ''}>${esc(s)} (${esc(GAME_DATA.species[s].homeworld)})</option>`).join("");
-  const worldOpts = GAME_DATA.worlds.map(([w, asp]) => `<option value="${esc(w)}" ${ch.homeworld === w ? 'selected' : ''}>${esc(w)} — ${esc(asp)}</option>`).join("");
-  const sizeOpts = (sp.sizes || ["Medium"]).map(sz => `<option value="${esc(sz)}" ${ch.size === sz ? 'selected' : ''}>${esc(sz)}</option>`).join("");
+  const speciesOpts = `<option value="" ${!ch.species ? 'selected' : ''}>— Select Species —</option>`
+    + Object.keys(GAME_DATA.species).sort().map(s => `<option value="${esc(s)}" ${ch.species === s ? 'selected' : ''}>${esc(s)} (${esc(GAME_DATA.species[s].homeworld)})</option>`).join("");
+  const worldOpts = `<option value="" ${!ch.homeworld ? 'selected' : ''}>— Select Homeworld —</option>`
+    + GAME_DATA.worlds.map(([w, asp]) => `<option value="${esc(w)}" ${ch.homeworld === w ? 'selected' : ''}>${esc(w)} — ${esc(asp)}</option>`).join("");
+  const sizeChoices = (sp && sp.sizes) ? sp.sizes : ["Medium", "Small"];
+  const sizeOpts = sizeChoices.map(sz => `<option value="${esc(sz)}" ${ch.size === sz ? 'selected' : ''}>${esc(sz)}</option>`).join("");
 
   return `<div class="grid-2">
     <div class="card">
       <h2>Identity & Homeworld</h2>
       <div style="margin-bottom:10px;">
         <label class="field-label">Character Name</label>
-        <input value="${esc(ch.name)}" oninput="updateField('name', this.value)" placeholder="Outrunner Name" />
+        <input value="${esc(ch.name)}" oninput="updateNameSilent(this.value)" placeholder="Enter your Outrunner's name..." />
       </div>
       <div class="grid-2" style="margin-bottom:10px;">
         <div>
@@ -1354,20 +1241,21 @@ function renderWizStep1(d) {
         </div>
         <div>
           <label class="field-label">Alignment</label>
-          <input value="${esc(ch.alignment)}" oninput="updateField('alignment', this.value)" placeholder="Neutral Good" />
+          <input value="${esc(ch.alignment)}" oninput="updateFieldSilent('alignment', this.value)" placeholder="e.g. Chaotic Good" />
         </div>
       </div>
-      ${sp.subChoice ? `
+      ${sp && sp.subChoice ? `
         <div style="margin-bottom:10px;">
           <label class="field-label">${esc(sp.subChoice.label)}</label>
           <select onchange="updateField('speciesSubChoice', this.value)">
             ${sp.subChoice.options.map(o => `<option value="${esc(o)}" ${ch.speciesSubChoice === o ? 'selected' : ''}>${esc(o)}</option>`).join("")}
           </select>
         </div>` : ""}
-      ${sp.skillChoice ? `
+      ${sp && sp.skillChoice ? `
         <div style="margin-bottom:10px;">
           <label class="field-label">Species Bonus Skill</label>
           <select onchange="updateField('speciesSkill', this.value)">
+            <option value="">— Select Skill —</option>
             ${(sp.skillChoice[0] === "ALL" ? SKILLS.map(s => s[1]) : sp.skillChoice).map(sk => `<option value="${esc(sk)}" ${ch.speciesSkill === sk ? 'selected' : ''}>${esc(sk)}</option>`).join("")}
           </select>
         </div>` : ""}
@@ -1382,18 +1270,23 @@ function renderWizStep1(d) {
     </div>
 
     <div class="card">
-      <h2>${esc(ch.species)} Traits <span class="badge badge-cyan">${esc(sp.type)} · ${sp.speed} ft.</span></h2>
-      <div class="flex-row" style="margin-bottom:10px;">
-        ${sp.otherSpeeds ? `<span class="badge">${esc(sp.otherSpeeds)}</span>` : ""}
-        ${sp.senses ? `<span class="badge badge-pink">${esc(sp.senses)}</span>` : ""}
-        ${(sp.resistances || []).length ? `<span class="badge badge-gold">Res: ${esc(sp.resistances.join(", "))}</span>` : ""}
-      </div>
-      ${(sp.traits || []).map(t => `
-        <div class="entry">
-          <div class="entry-title">${esc(t.name)}</div>
-          <div class="entry-desc">${esc(t.desc)}</div>
+      ${sp ? `
+        <h2>${esc(ch.species)} Traits <span class="badge badge-cyan">${esc(sp.type)} · ${sp.speed} ft.</span></h2>
+        <div class="flex-row" style="margin-bottom:10px;">
+          ${sp.otherSpeeds ? `<span class="badge">${esc(sp.otherSpeeds)}</span>` : ""}
+          ${sp.senses ? `<span class="badge badge-pink">${esc(sp.senses)}</span>` : ""}
+          ${(sp.resistances || []).length ? `<span class="badge badge-gold">Res: ${esc(sp.resistances.join(", "))}</span>` : ""}
         </div>
-      `).join("")}
+        ${(sp.traits || []).map(t => `
+          <div class="entry">
+            <div class="entry-title">${esc(t.name)}</div>
+            <div class="entry-desc">${esc(t.desc)}</div>
+          </div>
+        `).join("")}
+      ` : `
+        <h2>Species Traits</h2>
+        <div class="muted">Select a Species on the left to view its traits, speeds, senses, resistances, and lineage choices.</div>
+      `}
     </div>
   </div>`;
 }
@@ -1401,10 +1294,9 @@ function renderWizStep1(d) {
 function renderWizStep2(d) {
   const ch = state.char;
   const bg = d.bg;
-  const bgOpts = Object.keys(GAME_DATA.backgrounds).sort().map(b => `<option value="${esc(b)}" ${ch.background === b ? 'selected' : ''}>${esc(b)} (${esc(GAME_DATA.backgrounds[b].feat)})</option>`).join("");
+  const bgOpts = `<option value="" ${!ch.background ? 'selected' : ''}>— Select Background —</option>`
+    + Object.keys(GAME_DATA.backgrounds).sort().map(b => `<option value="${esc(b)}" ${ch.background === b ? 'selected' : ''}>${esc(b)} (${esc(GAME_DATA.backgrounds[b].feat)})</option>`).join("");
   const originFeats = Object.entries(GAME_DATA.feats).filter(([,v]) => v.cat.startsWith("Origin"));
-
-  // Count total bonus points assigned
   const totalBonus = ABILITIES.reduce((s, ab) => s + (Number(ch.bgBonuses[ab]) || 0), 0);
 
   return `<div class="grid-2">
@@ -1418,36 +1310,40 @@ function renderWizStep2(d) {
         <div>
           <label class="field-label">Origin Feat</label>
           <select onchange="updateField('originFeat', this.value)">
+            <option value="" ${!ch.originFeat ? 'selected' : ''}>— Select Origin Feat —</option>
             ${originFeats.map(([fn, v]) => `<option value="${esc(fn)}" ${ch.originFeat === fn ? 'selected' : ''}>${esc(fn)} — ${esc(v.cat)}</option>`).join("")}
           </select>
         </div>
       </div>
 
-      <div class="entry">
-        <div class="entry-title">${esc(ch.originFeat)} <span class="badge badge-pink">${esc((GAME_DATA.feats[ch.originFeat] || {}).cat || "Origin")}</span></div>
-        <div class="entry-desc">${esc((GAME_DATA.feats[ch.originFeat] || {}).desc || "")}</div>
-      </div>
+      ${ch.originFeat && GAME_DATA.feats[ch.originFeat] ? `
+        <div class="entry">
+          <div class="entry-title">${esc(ch.originFeat)} <span class="badge badge-pink">${esc(GAME_DATA.feats[ch.originFeat].cat)}</span></div>
+          <div class="entry-desc">${esc(GAME_DATA.feats[ch.originFeat].desc)}</div>
+        </div>` : `<div class="muted" style="margin-bottom:10px;">Pick a Background to auto-select its suggested Origin Feat, or choose any Origin Feat directly.</div>`}
 
-      <div style="margin:12px 0;">
-        <label class="field-label">Background Skills (Pick ${bg.skillCount} from ${bg.skills.join(", ")})</label>
-        <div class="chip-list">
-          ${bg.skills.map(sk => `
-            <span class="chip ${(ch.bgSkills || []).includes(sk) ? 'selected' : ''}" onclick="toggleBgSkill(${jsArg(sk)})">${esc(sk)}</span>
-          `).join("")}
-        </div>
-      </div>
+      ${bg ? `
+        <div style="margin:12px 0;">
+          <label class="field-label">Background Skills (Pick ${bg.skillCount} from ${bg.skills.join(", ")})</label>
+          <div class="chip-list">
+            ${bg.skills.map(sk => `
+              <span class="chip ${(ch.bgSkills || []).includes(sk) ? 'selected' : ''}" onclick="toggleBgSkill(${jsArg(sk)})">${esc(sk)}</span>
+            `).join("")}
+          </div>
+        </div>` : ""}
 
       <div class="grid-2" style="margin-bottom:10px;">
         <div>
           <label class="field-label">Neon Odyssey Mandatory Tech Skill</label>
           <select onchange="updateField('bgTechSkill', this.value)">
+            <option value="" ${!ch.bgTechSkill ? 'selected' : ''}>— Select Computers or Technology —</option>
             <option value="Computers" ${ch.bgTechSkill === 'Computers' ? 'selected' : ''}>Computers (Int)</option>
             <option value="Technology" ${ch.bgTechSkill === 'Technology' ? 'selected' : ''}>Technology (Int)</option>
           </select>
         </div>
         <div>
           <label class="field-label">Tool Proficiency</label>
-          <input value="${esc(ch.tools)}" oninput="updateField('tools', this.value)" />
+          <input value="${esc(ch.tools)}" oninput="updateFieldSilent('tools', this.value)" placeholder="e.g. Bypass Tools, Mechanic's Tools" />
         </div>
       </div>
     </div>
@@ -1457,9 +1353,7 @@ function renderWizStep2(d) {
       <div class="notice">Neon Odyssey Backgrounds grant <strong>+2/+1</strong> or <strong>+1/+1/+1</strong> to ability scores, <strong>2 Vehicle Proficiencies</strong>, and <strong>Common + 2 Languages</strong>.</div>
       <div class="flex-between" style="margin-bottom:8px;">
         <span class="field-label" style="margin:0;">Ability Score Bonuses (Assigned: ${totalBonus} / 3)</span>
-        <div class="flex-row">
-          <button class="btn-sm" onclick="resetBgBonuses()">Reset</button>
-        </div>
+        <button class="btn-sm" onclick="resetBgBonuses()">Reset</button>
       </div>
       <div class="grid-6" style="margin-bottom:12px;">
         ${ABILITIES.map(ab => `
@@ -1498,92 +1392,96 @@ function renderWizStep2(d) {
 function renderWizStep3(d) {
   const ch = state.char;
   const cls = d.cls;
-  const classOpts = Object.keys(GAME_DATA.classes).map(c => `<option value="${esc(c)}" ${ch.className === c ? 'selected' : ''}>${esc(c)} (d${GAME_DATA.classes[c].hitDie})</option>`).join("");
-  const skillPool = cls.skillChoices[0] === "ALL" ? SKILLS.map(s => s[1]) : cls.skillChoices;
+  const classOpts = `<option value="" ${!ch.className ? 'selected' : ''}>— Select Class —</option>`
+    + Object.keys(GAME_DATA.classes).map(c => `<option value="${esc(c)}" ${ch.className === c ? 'selected' : ''}>${esc(c)} (d${GAME_DATA.classes[c].hitDie})</option>`).join("");
+  const skillPool = cls ? (cls.skillChoices[0] === "ALL" ? SKILLS.map(s => s[1]) : cls.skillChoices) : [];
 
   return `<div class="grid-2">
     <div class="card">
-      <h2>Class & Level 1 Choices</h2>
+      <h2>Class & Level Choices</h2>
       <div class="grid-2" style="margin-bottom:10px;">
         <div>
           <label class="field-label">Class (All 13 Playtest Classes)</label>
           <select onchange="onClassChange(this.value)">${classOpts}</select>
         </div>
         <div>
-          <label class="field-label">Current Level (Use ⚡ Level Up to advance!)</label>
+          <label class="field-label">Starting Level (Or use ⚡ Level Up above)</label>
           <input type="number" min="1" max="20" value="${ch.level}" onchange="setQuickLevel(this.value)" />
         </div>
       </div>
-      <div class="muted" style="margin-bottom:10px;">
-        <strong>${esc(cls.tagline)}</strong><br/>
-        Hit Die: <strong>d${cls.hitDie}</strong> · Saves: <strong>${esc(cls.saves.map(s => s === "PRIMARY" ? d.primary : s).join(", "))}</strong> · Armor: ${esc(cls.armor)} · Weapons: ${esc(cls.weapons)}
-      </div>
 
-      ${cls.primaryAbilityChoice ? `
-        <div style="margin-bottom:10px;">
-          <label class="field-label">Primary Ability Choice</label>
-          <select onchange="updateField('primaryAbility', this.value)">
-            ${cls.primaryAbilityChoice.map(ab => `<option value="${ab}" ${ch.primaryAbility === ab ? 'selected' : ''}>${ABILITY_NAMES[ab]} (${ab})</option>`).join("")}
-          </select>
-        </div>` : ""}
-
-      ${cls.lv1Choice ? `
-        <div style="margin-bottom:10px;">
-          <label class="field-label">${esc(cls.lv1Choice.label)}</label>
-          <select onchange="updateField('lv1ClassChoice', this.value)">
-            ${cls.lv1Choice.options.map(o => `<option value="${esc(o)}" ${ch.lv1ClassChoice === o ? 'selected' : ''}>${esc(o)}</option>`).join("")}
-          </select>
-        </div>` : ""}
-
-      ${ch.level >= 3 ? `
-        <div class="grid-2" style="margin-bottom:10px;">
-          <div>
-            <label class="field-label">${esc(cls.name)} Subclass (Lv 3+)</label>
-            <select onchange="onSubclassChange(this.value)">
-              <option value="">— Select Subclass —</option>
-              ${Object.keys(cls.subclasses).map(sc => `<option value="${esc(sc)}" ${ch.subclass === sc ? 'selected' : ''}>${esc(sc)}</option>`).join("")}
-            </select>
-          </div>
-          ${d.sub && d.sub.subChoice ? `
-            <div>
-              <label class="field-label">${esc(d.sub.subChoice.label)}</label>
-              <select onchange="updateField('subclassSubChoice', this.value)">
-                ${d.sub.subChoice.options.map(o => `<option value="${esc(o)}" ${ch.subclassSubChoice === o ? 'selected' : ''}>${esc(o)}</option>`).join("")}
-              </select>
-            </div>` : ""}
-        </div>` : `<div class="muted" style="margin-bottom:10px;">Subclass unlocks at <strong>Level 3</strong> (via the ⚡ Level Up button): ${Object.keys(cls.subclasses).join(", ")}.</div>`}
-
-      ${ch.className === "Soldier" ? `
-        <div style="margin-bottom:10px;">
-          <label class="field-label">Level 1 Fighting Style</label>
-          <select onchange="setPrimaryFightingStyle(this.value)">
-            ${GAME_DATA.classOptions.fighting_styles.map(fs => `<option value="${esc(fs.name)}" ${(ch.fightingStyles || [])[0] === fs.name ? 'selected' : ''}>${esc(fs.name)} — ${esc(fs.desc)}</option>`).join("")}
-          </select>
-        </div>` : ""}
-
-      <div style="margin-bottom:10px;">
-        <label class="field-label">Class Skill Proficiencies (Choose ${cls.skillCount} — Selected: ${(ch.classSkills || []).length})</label>
-        <div class="chip-list">
-          ${skillPool.map(sk => `
-            <span class="chip ${(ch.classSkills || []).includes(sk) ? 'selected' : ''}" onclick="toggleClassSkill(${jsArg(sk)}, ${cls.skillCount})">${esc(sk)}</span>
-          `).join("")}
+      ${cls ? `
+        <div class="muted" style="margin-bottom:10px;">
+          <strong>${esc(cls.tagline)}</strong><br/>
+          Hit Die: <strong>d${cls.hitDie}</strong> · Saves: <strong>${esc(cls.saves.map(s => s === "PRIMARY" ? d.primary : s).join(", "))}</strong> · Armor: ${esc(cls.armor)} · Weapons: ${esc(cls.weapons)}
         </div>
-      </div>
 
-      ${ch.className === "Scoundrel" ? `
-        <div>
-          <label class="field-label">Level 1 Expertise (Choose 2 Proficient Skills)</label>
+        ${cls.primaryAbilityChoice ? `
+          <div style="margin-bottom:10px;">
+            <label class="field-label">Primary Ability Choice</label>
+            <select onchange="updateField('primaryAbility', this.value)">
+              ${cls.primaryAbilityChoice.map(ab => `<option value="${ab}" ${ch.primaryAbility === ab ? 'selected' : ''}>${ABILITY_NAMES[ab]} (${ab})</option>`).join("")}
+            </select>
+          </div>` : ""}
+
+        ${cls.lv1Choice ? `
+          <div style="margin-bottom:10px;">
+            <label class="field-label">${esc(cls.lv1Choice.label)}</label>
+            <select onchange="updateField('lv1ClassChoice', this.value)">
+              ${cls.lv1Choice.options.map(o => `<option value="${esc(o)}" ${ch.lv1ClassChoice === o ? 'selected' : ''}>${esc(o)}</option>`).join("")}
+            </select>
+          </div>` : ""}
+
+        ${ch.level >= 3 ? `
+          <div class="grid-2" style="margin-bottom:10px;">
+            <div>
+              <label class="field-label">${esc(cls.name)} Subclass (Lv 3+)</label>
+              <select onchange="onSubclassChange(this.value)">
+                <option value="">— Select Subclass —</option>
+                ${Object.keys(cls.subclasses).map(sc => `<option value="${esc(sc)}" ${ch.subclass === sc ? 'selected' : ''}>${esc(sc)}</option>`).join("")}
+              </select>
+            </div>
+            ${d.sub && d.sub.subChoice ? `
+              <div>
+                <label class="field-label">${esc(d.sub.subChoice.label)}</label>
+                <select onchange="updateField('subclassSubChoice', this.value)">
+                  ${d.sub.subChoice.options.map(o => `<option value="${esc(o)}" ${ch.subclassSubChoice === o ? 'selected' : ''}>${esc(o)}</option>`).join("")}
+                </select>
+              </div>` : ""}
+          </div>` : `<div class="muted" style="margin-bottom:10px;">Subclass unlocks at <strong>Level 3</strong> (via the ⚡ Level Up button): ${Object.keys(cls.subclasses).join(", ")}.</div>`}
+
+        ${ch.className === "Soldier" ? `
+          <div style="margin-bottom:10px;">
+            <label class="field-label">Level 1 Fighting Style</label>
+            <select onchange="setPrimaryFightingStyle(this.value)">
+              ${GAME_DATA.classOptions.fighting_styles.map(fs => `<option value="${esc(fs.name)}" ${(ch.fightingStyles || [])[0] === fs.name ? 'selected' : ''}>${esc(fs.name)} — ${esc(fs.desc)}</option>`).join("")}
+            </select>
+          </div>` : ""}
+
+        <div style="margin-bottom:10px;">
+          <label class="field-label">Class Skill Proficiencies (Choose ${cls.skillCount} — Selected: ${(ch.classSkills || []).length})</label>
           <div class="chip-list">
-            ${SKILLS.filter(([k]) => d.skills[k].tier === "◆" || d.skills[k].tier === "❖").map(([,n]) => `
-              <span class="chip ${(ch.expertiseSkills || []).includes(n) ? 'selected' : ''}" onclick="toggleArrayItem('expertiseSkills', ${jsArg(n)})">${esc(n)}</span>
+            ${skillPool.map(sk => `
+              <span class="chip ${(ch.classSkills || []).includes(sk) ? 'selected' : ''}" onclick="toggleClassSkill(${jsArg(sk)}, ${cls.skillCount})">${esc(sk)}</span>
             `).join("")}
           </div>
-        </div>` : ""}
+        </div>
+
+        ${ch.className === "Scoundrel" ? `
+          <div>
+            <label class="field-label">Level 1 Expertise (Choose 2 Proficient Skills)</label>
+            <div class="chip-list">
+              ${SKILLS.filter(([k]) => d.skills[k].tier === "◆" || d.skills[k].tier === "❖").map(([,n]) => `
+                <span class="chip ${(ch.expertiseSkills || []).includes(n) ? 'selected' : ''}" onclick="toggleArrayItem('expertiseSkills', ${jsArg(n)})">${esc(n)}</span>
+              `).join("")}
+            </div>
+          </div>` : ""}
+      ` : `<div class="muted">Select a Class above to unlock skill choices, subclass options, and starting packages.</div>`}
     </div>
 
     <div class="card">
-      <h2>Level 1–${ch.level} Unlocked Features (${esc(cls.name)})</h2>
-      ${d.unlockedFeatures.map(f => `
+      <h2>Unlocked Features ${cls ? `(${esc(cls.name)} Lv 1–${ch.level})` : ""}</h2>
+      ${d.unlockedFeatures.length ? d.unlockedFeatures.map(f => `
         <div class="entry">
           <div class="entry-head">
             <span class="entry-title">${esc(f.name)}</span>
@@ -1591,7 +1489,7 @@ function renderWizStep3(d) {
           </div>
           <div class="entry-desc">${esc(f.desc)}</div>
         </div>
-      `).join("")}
+      `).join("") : `<div class="muted">Choose a Class on the left to view all unlocked class & subclass features.</div>`}
     </div>
   </div>`;
 }
@@ -1638,10 +1536,10 @@ function renderWizStep4(d) {
     </div>
 
     <div class="grid-4">
-      <div class="stat-tile"><div class="lbl">Calculated Max HP</div><div class="val" style="color:var(--green);">${d.maxHp}</div><div class="sub">${d.lv}d${d.cls.hitDie} + CON</div></div>
+      <div class="stat-tile"><div class="lbl">Calculated Max HP</div><div class="val" style="color:var(--green);">${d.cls ? d.maxHp : "—"}</div><div class="sub">${d.cls ? `${d.lv}d${d.hitDie} + CON` : "Select a Class first"}</div></div>
       <div class="stat-tile"><div class="lbl">Calculated AC</div><div class="val">${d.ac}</div><div class="sub">${esc(ch.armor)}${ch.shield ? ' + Shield' : ''}</div></div>
       <div class="stat-tile"><div class="lbl">Initiative</div><div class="val">${signed(d.initBonus)}</div><div class="sub">Speed ${d.speed} ft.</div></div>
-      <div class="stat-tile"><div class="lbl">${d.spellAb ? `${d.spellAb} Spell DC / Atk` : 'Proficiency Bonus'}</div><div class="val">${d.spellAb ? `${d.spellDC} / ${signed(d.spellAtk)}` : signed(d.pb)}</div><div class="sub">${d.spellAb ? 'Spellcasting Ready' : 'Martial Specialist'}</div></div>
+      <div class="stat-tile"><div class="lbl">${d.spellAb ? `${d.spellAb} Spell DC / Atk` : 'Proficiency Bonus'}</div><div class="val">${d.spellAb ? `${d.spellDC} / ${signed(d.spellAtk)}` : signed(d.pb)}</div><div class="sub">${d.spellAb ? 'Spellcasting Ready' : 'Martial / Unset'}</div></div>
     </div>
   </div>`;
 }
@@ -1653,14 +1551,15 @@ function renderWizStep5(d) {
   return `<div class="grid-2">
     <div class="card">
       <h2>Starting Equipment & Armor</h2>
-      <div style="margin-bottom:12px;">
-        <label class="field-label">Quick-Apply ${esc(cls.name)} Starting Package (+ ${esc(ch.background)} Gear)</label>
-        <div class="flex-row">
-          ${(cls.startingPackages || []).map((pkg, idx) => `
-            <button class="btn-sm" onclick="applyClassPackage(${idx})">${esc(pkg.name)} (₵${pkg.notes})</button>
-          `).join("")}
-        </div>
-      </div>
+      ${cls ? `
+        <div style="margin-bottom:12px;">
+          <label class="field-label">Quick-Apply ${esc(cls.name)} Starting Package${ch.background ? ` (+ ${esc(ch.background)} Gear)` : ""}</label>
+          <div class="flex-row">
+            ${(cls.startingPackages || []).map((pkg, idx) => `
+              <button class="btn-sm" onclick="applyClassPackage(${idx})">${esc(pkg.name)} (₵${pkg.notes})</button>
+            `).join("")}
+          </div>
+        </div>` : `<div class="muted" style="margin-bottom:12px;">Pick a Class in Step 3 to see one-click starting equipment packages.</div>`}
 
       <div class="grid-2" style="margin-bottom:10px;">
         <div>
@@ -1687,16 +1586,27 @@ function renderWizStep5(d) {
         </div>
       </div>
 
-      <div class="grid-2">
+      <div class="grid-2" style="margin-bottom:10px;">
         <div>
           <label class="field-label">Galactic Notes (₵)</label>
-          <input type="number" value="${ch.galacticNotes}" onchange="updateField('galacticNotes', Number(this.value)||0)" />
+          <input type="number" value="${ch.galacticNotes}" oninput="updateFieldSilent('galacticNotes', Number(this.value)||0)" />
         </div>
         <div>
           <label class="field-label">Lifestyle (Paid needed for Hypergrid/Comms)</label>
           <select onchange="updateField('lifestyle', this.value)">
             ${GAME_DATA.lifestyles.map(ls => `<option value="${esc(ls)}" ${ch.lifestyle === ls ? 'selected' : ''}>${esc(ls)}</option>`).join("")}
           </select>
+        </div>
+      </div>
+
+      <div>
+        <label class="field-label">Outrunning Gear</label>
+        <div class="flex-row" style="margin-bottom:8px;">
+          <input id="newGearInput" placeholder="Add gear item (e.g. Med Pack, Enviro Suit)..." style="flex:1;" />
+          <button class="btn-sm" onclick="addGearItem()">+ Add</button>
+        </div>
+        <div class="chip-list">
+          ${(ch.gear || []).map(g => `<span class="chip selected" title="Click to remove" onclick="toggleArrayItem('gear', ${jsArg(g)})">${esc(g)} ✕</span>`).join("") || `<span class="muted">No gear added yet.</span>`}
         </div>
       </div>
     </div>
@@ -1739,8 +1649,8 @@ function renderWizStep6(d) {
   const ch = state.char;
   const cls = d.cls;
   const legalSpells = Object.entries(GAME_DATA.spells).filter(([, sp]) => {
-    if (d.spellAb && sp.classes.includes(ch.className)) return sp.lvl <= Math.max(1, d.maxSpellLevel);
-    return sp.lvl <= 1; // fallback for Initiate feats
+    if (d.spellAb && ch.className && sp.classes.includes(ch.className)) return sp.lvl <= Math.max(1, d.maxSpellLevel);
+    return sp.lvl <= 1;
   }).sort((a, b) => a[1].lvl - b[1].lvl || a[0].localeCompare(b[0]));
 
   const cantripList = legalSpells.filter(([, s]) => s.lvl === 0);
@@ -1753,385 +1663,75 @@ function renderWizStep6(d) {
       ${(d.cantripCap > 0 || cantripList.length) ? `
         <div style="margin-bottom:12px;">
           <label class="field-label">Cantrips (Selected: ${(ch.cantrips || []).length}${d.cantripCap ? ` / ${d.cantripCap}` : ""})</label>
-          <div class="chip-list" style="max-height:130px; overflow-y:auto;">
+          <div class="chip-list" style="max-height:140px; overflow-y:auto;">
             ${cantripList.map(([sn, s]) => `
               <span class="chip ${(ch.cantrips || []).includes(sn) ? 'selected' : ''}" title="${esc(s.desc)}" onclick="toggleArrayItem('cantrips', ${jsArg(sn)})">${esc(sn)}</span>
             `).join("")}
           </div>
         </div>` : ""}
       ${d.spellAb ? `
-        <div>
+        <div style="margin-bottom:12px;">
           <label class="field-label">Prepared Spells Lv 1–${d.maxSpellLevel} (Selected: ${(ch.preparedSpells || []).length} / ${d.preparedCap})</label>
           <div class="chip-list" style="max-height:220px; overflow-y:auto;">
             ${leveledList.map(([sn, s]) => `
               <span class="chip ${(ch.preparedSpells || []).includes(sn) ? 'selected' : ''}" title="Lv ${s.lvl} ${s.school}: ${esc(s.desc)}" onclick="toggleArrayItem('preparedSpells', ${jsArg(sn)})">Lv${s.lvl} · ${esc(sn)}</span>
             `).join("")}
           </div>
-        </div>` : `<div class="muted">Select a spellcasting class (or pick Hypertech/Mystic Initiate) to prepare leveled spells.</div>`}
-    </div>
+        </div>` : `<div class="muted" style="margin-bottom:12px;">Select a spellcasting class in Step 3 (or pick Hypertech/Mystic Initiate) to prepare leveled spells.</div>`}
 
-    <div class="card">
-      <h2>Class Options & Character Notes</h2>
-      ${cls.choicePool ? `
-        <div style="margin-bottom:12px;">
+      ${cls && cls.choicePool ? `
+        <div>
           <label class="field-label">${esc(cls.choicePool.label)} (Selected: ${(ch.classOptions || []).length} / ${d.optionCap})</label>
-          <div class="chip-list" style="max-height:180px; overflow-y:auto;">
+          <div class="chip-list" style="max-height:170px; overflow-y:auto;">
             ${(GAME_DATA.classOptions[cls.choicePool.key] || []).map(opt => `
               <span class="chip ${(ch.classOptions || []).includes(opt) ? 'selected' : ''}" onclick="toggleArrayItem('classOptions', ${jsArg(opt)})">${esc(opt)}</span>
             `).join("")}
           </div>
         </div>` : ""}
+    </div>
+
+    <div class="card">
+      <h2>Details, Factions & Export</h2>
       <div style="margin-bottom:10px;">
         <label class="field-label">Appearance</label>
-        <input value="${esc(ch.appearance)}" oninput="updateField('appearance', this.value)" placeholder="Neon visor, chrome forearm, battered flight jacket..." />
+        <input value="${esc(ch.appearance)}" oninput="updateFieldSilent('appearance', this.value)" placeholder="Neon visor, chrome forearm, battered flight jacket..." />
       </div>
-      <div style="margin-bottom:10px;">
-        <label class="field-label">Personality / Code</label>
-        <input value="${esc(ch.personality)}" oninput="updateField('personality', this.value)" />
-      </div>
-      <div>
-        <label class="field-label">Notes & Backstory</label>
-        <textarea oninput="updateField('notes', this.value)" placeholder="Crew ties, bounties, ship role...">${esc(ch.notes)}</textarea>
-      </div>
-    </div>
-  </div>`;
-}
-
-// ============================================================================
-// LIVE PLAYABLE CHARACTER SHEET VIEW
-// ============================================================================
-function renderSheet(d) {
-  const ch = state.char;
-  const subTitle = `Level ${d.lv} ${ch.species} ${ch.className}${ch.subclass ? ` (${ch.subclass})` : ""}`;
-  return `
-  <div class="container">
-    ${state.toast ? `<div class="notice">${esc(state.toast)}</div>` : ""}
-
-    <!-- HEADER BANNER -->
-    <div class="card">
-      <div class="flex-between">
+      <div class="grid-2" style="margin-bottom:10px;">
         <div>
-          <h2 style="font-size:20px; color:#fff; text-transform:none; letter-spacing:0; margin-bottom:2px;">${esc(ch.name || "Unnamed Outrunner")}</h2>
-          <div class="muted">${esc(subTitle)} · ${esc(ch.size)} · ${esc(ch.homeworld)} · ${esc(ch.background)} · ₵${Number(ch.galacticNotes).toLocaleString()} (${esc(ch.lifestyle)})</div>
+          <label class="field-label">Personality / Code</label>
+          <input value="${esc(ch.personality)}" oninput="updateFieldSilent('personality', this.value)" placeholder="Crew first, always check the airlock..." />
         </div>
-        <div class="flex-row">
-          <button class="btn-sm" onclick="toggleInspiration()">${ch.heroicInspiration ? "★ Heroic Inspiration" : "☆ No Inspiration"}</button>
-          <button class="btn-sm" onclick="doShortRest()">☕ Short Rest</button>
-          <button class="btn-sm btn-primary" onclick="doLongRest()">🌙 Long Rest</button>
-        </div>
-      </div>
-
-      <!-- COMBAT METRICS STRIP -->
-      <div class="grid-6" style="margin-top:12px;">
-        <div class="stat-tile">
-          <div class="lbl">Armor Class</div>
-          <div class="val">${d.ac}</div>
-          <div class="sub">${esc(ch.armor)}${ch.shield ? ' + Sh' : ''}</div>
-        </div>
-        <div class="stat-tile">
-          <div class="lbl">Initiative</div>
-          <div class="val"><button class="roll-btn" style="font-size:18px;" onclick="addRoll('Initiative', '1d20${signed(d.initBonus)}')">${signed(d.initBonus)}</button></div>
-          <div class="sub">Click to roll</div>
-        </div>
-        <div class="stat-tile">
-          <div class="lbl">Speed</div>
-          <div class="val">${d.speed}<span style="font-size:12px;"> ft</span></div>
-          <div class="sub">${esc(d.otherSpeeds || "On Foot")}</div>
-        </div>
-        <div class="stat-tile">
-          <div class="lbl">Hit Points</div>
-          <div class="val" style="color:${ch.currentHp <= d.maxHp / 2 ? 'var(--red)' : 'var(--green)'};">${ch.currentHp} / ${d.maxHp}</div>
-          <div class="flex-row" style="justify-content:center; gap:4px; margin-top:2px;">
-            <button class="btn-sm" onclick="adjHp(-5)">-5</button>
-            <button class="btn-sm" onclick="adjHp(-1)">-1</button>
-            <button class="btn-sm" onclick="adjHp(1)">+1</button>
-            <button class="btn-sm" onclick="adjHp(5)">+5</button>
-          </div>
-        </div>
-        <div class="stat-tile">
-          <div class="lbl">Temp HP / Ammo</div>
-          <div class="val" style="font-size:16px;">${ch.tempHp} THP · ${ch.ammo}/${ch.ammoMax}</div>
-          <div class="flex-row" style="justify-content:center; gap:4px; margin-top:4px;">
-            <button class="btn-sm" onclick="adjAmmo(-1)">-1 Shot</button>
-            <button class="btn-sm" onclick="updateField('ammo', state.char.ammoMax)">Reload</button>
-          </div>
-        </div>
-        <div class="stat-tile">
-          <div class="lbl">${esc(d.cls.resourceName || "Prof Bonus")}</div>
-          <div class="val">${d.resourceMax > 0 ? `${Math.max(0, d.resourceMax - (ch.classPoolUsed || 0))}/${d.resourceMax}` : signed(d.pb)}</div>
-          <div class="sub">PB ${signed(d.pb)} · HD ${d.lv - ch.hitDiceUsed}/${d.lv}d${d.cls.hitDie}</div>
+        <div>
+          <label class="field-label">Allies & Crew</label>
+          <input value="${esc(ch.allies)}" oninput="updateFieldSilent('allies', this.value)" placeholder="Shipmates, guild contacts..." />
         </div>
       </div>
-
-      <!-- TRACKERS BAR -->
-      <div class="flex-between" style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border);">
-        <div class="flex-row">
-          <span class="muted"><strong>Exhaustion:</strong></span>
-          <div class="pip-group">
-            ${[1,2,3,4,5,6].map(i => `<button class="pip danger ${ch.exhaustion >= i ? '' : 'used'}" onclick="setExhaustion(${ch.exhaustion === i ? i - 1 : i})" title="Exhaustion ${i}"></button>`).join("")}
-          </div>
-        </div>
-        <div class="flex-row">
-          <span class="muted"><strong>Death Saves:</strong> S</span>
-          ${[1,2,3].map(i => `<button class="pip ${ch.deathSaves.success >= i ? '' : 'used'}" onclick="toggleDeathSave('success', ${i})"></button>`).join("")}
-          <span class="muted" style="margin-left:6px;">F</span>
-          ${[1,2,3].map(i => `<button class="pip danger ${ch.deathSaves.failure >= i ? '' : 'used'}" onclick="toggleDeathSave('failure', ${i})"></button>`).join("")}
-        </div>
-        <div class="flex-row">
-          <span class="muted"><strong>Roll Mode:</strong></span>
-          <button class="btn-sm ${state.advMode==='dis'?'btn-danger':''}" onclick="setAdvMode('dis')">Disadv</button>
-          <button class="btn-sm ${state.advMode==='normal'?'btn-cyan':''}" onclick="setAdvMode('normal')">Normal</button>
-          <button class="btn-sm ${state.advMode==='adv'?'btn-primary':''}" onclick="setAdvMode('adv')">Adv</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- MAIN 2-COLUMN BODY -->
-    <div class="sheet-layout">
-      <!-- LEFT RAIL: ABILITIES, SAVES, 20 SKILLS -->
-      <div>
-        <div class="card">
-          <h2>Abilities & Saves</h2>
-          <div class="grid-3" style="margin-bottom:10px;">
-            ${ABILITIES.map(ab => `
-              <div class="stat-tile">
-                <div class="lbl">${ab}</div>
-                <div class="val" style="font-size:18px;">${d.scores[ab]}</div>
-                <div class="flex-row" style="justify-content:center; gap:4px;">
-                  <button class="roll-btn" title="${ABILITY_NAMES[ab]} Check" onclick="addRoll('${ABILITY_NAMES[ab]} Check', '1d20${signed(d.mods[ab])}')">${signed(d.mods[ab])}</button>
-                </div>
-                <div style="margin-top:4px;">
-                  <button class="btn-sm" style="padding:2px 6px; font-size:11px; ${d.saves[ab].prof ? 'border-color:var(--cyan); color:var(--cyan);' : ''}" onclick="addRoll('${ab} Save', '1d20${signed(d.saves[ab].bonus)}')">
-                    ${d.saves[ab].prof ? "◆" : "◇"} Sv ${signed(d.saves[ab].bonus)}
-                  </button>
-                </div>
-              </div>
-            `).join("")}
-          </div>
-          <div class="flex-between muted" style="font-size:11px;">
-            <span>Passive Perc: <strong>${d.passivePerception}</strong></span>
-            <span>Inv: <strong>${d.passiveInvestigation}</strong></span>
-            <span>Ins: <strong>${d.passiveInsight}</strong></span>
-          </div>
-        </div>
-
-        <div class="card">
-          <h2>Skills (20 · Incl. Computers & Tech)</h2>
-          ${SKILLS.map(([key, name, ab]) => {
-            const sk = d.skills[key];
-            const clsName = sk.tier === "❖" ? "expertise" : sk.tier === "◆" ? "proficient" : sk.tier === "⬖" ? "half" : "";
-            return `<div class="skill-row">
-              <div class="skill-left">
-                <button class="prof-pip ${clsName}" title="Click to cycle proficiency" onclick="cycleSkillProf(${jsArg(name)})">${sk.tier}</button>
-                <span>${esc(name)} <span class="muted">(${ab})</span></span>
-              </div>
-              <button class="roll-btn" onclick="addRoll(${jsArg(name)}, '1d20${signed(sk.bonus)}')">${signed(sk.bonus)}</button>
-            </div>`;
-          }).join("")}
-        </div>
+      <div style="margin-bottom:12px;">
+        <label class="field-label">Notes & Backstory</label>
+        <textarea oninput="updateFieldSilent('notes', this.value)" placeholder="Backstory, bounties, ship station...">${esc(ch.notes)}</textarea>
       </div>
 
-      <!-- RIGHT PANEL: TABBED ABILITIES / SPELLS / FEATURES / GEAR -->
-      <div>
-        <div class="card">
-          <div class="tabs">
-            <button class="tab-btn ${state.sheetTab === 'actions' ? 'active' : ''}" onclick="setSheetTab('actions')">⚔ Attacks & Pools</button>
-            <button class="tab-btn ${state.sheetTab === 'spells' ? 'active' : ''}" onclick="setSheetTab('spells')">✨ Spellbook</button>
-            <button class="tab-btn ${state.sheetTab === 'features' ? 'active' : ''}" onclick="setSheetTab('features')">🧬 Features & Traits</button>
-            <button class="tab-btn ${state.sheetTab === 'gear' ? 'active' : ''}" onclick="setSheetTab('gear')">🎒 Gear, Factions & Log</button>
+      <h3>Faction Reputation (Optional)</h3>
+      <div class="grid-2" style="max-height:160px; overflow-y:auto; margin-bottom:12px;">
+        ${GAME_DATA.factions.map(fac => `
+          <div style="background:#101022; border:1px solid var(--border); border-radius:6px; padding:5px 7px;">
+            <div style="font-size:11px; color:var(--muted); margin-bottom:2px;">${esc(fac)}</div>
+            <input value="${esc((ch.factionRep || {})[fac] || '')}" placeholder="Neutral (0)" style="padding:4px 6px; font-size:12px;" oninput="setFactionRep(${jsArg(fac)}, this.value)" />
           </div>
-          ${state.sheetTab === 'actions' ? renderTabActions(d)
-            : state.sheetTab === 'spells' ? renderTabSpells(d)
-            : state.sheetTab === 'features' ? renderTabFeatures(d)
-            : renderTabGear(d)}
-        </div>
+        `).join("")}
+      </div>
+
+      ${(ch.levelLog || []).length ? `
+        <h3>Progression Log</h3>
+        <div class="entry">
+          ${ch.levelLog.map(l => `<div class="muted">• ${esc(l)}</div>`).join("")}
+        </div>` : ""}
+
+      <div class="notice" style="margin-top:10px; margin-bottom:0;">
+        <strong>Ready for Atlas VTT:</strong> Click <strong>📤 Export Atlas VTT .md</strong> to download your character sheet note with all stats, actions, features, and native Cantrips/1–9 spells populated. Drop the same <code>.md</code> back into <strong>📥 Import</strong> whenever you want to click <strong>⚡ Level Up</strong>.
       </div>
     </div>
   </div>`;
-}
-
-function renderTabActions(d) {
-  const ch = state.char;
-  return `
-    ${d.resourceMax > 0 ? `
-      <div class="entry">
-        <div class="entry-head">
-          <span class="entry-title">${esc(d.cls.resourceName)} (${Math.max(0, d.resourceMax - (ch.classPoolUsed || 0))} / ${d.resourceMax})</span>
-          <div class="flex-row">
-            <button class="btn-sm" onclick="adjClassPool(1)">Spend 1</button>
-            <button class="btn-sm" onclick="adjClassPool(-1)">+1</button>
-            <button class="btn-sm" onclick="updateField('classPoolUsed', 0)">Reset</button>
-          </div>
-        </div>
-        ${d.resourceMax <= 20 ? `<div class="pip-group">${Array.from({length: d.resourceMax}, (_, i) => `
-          <button class="pip ${i < (d.resourceMax - (ch.classPoolUsed || 0)) ? '' : 'used'}" onclick="toggleClassPoolPip(${i}, ${d.resourceMax})"></button>
-        `).join("")}</div>` : ""}
-      </div>` : ""}
-
-    <h3>Weapons & Attacks</h3>
-    ${d.weaponAttacks.map(w => `
-      <div class="entry">
-        <div class="entry-head">
-          <span class="entry-title">${esc(w.name)} ${w.hasMastery ? `<span class="badge badge-gold">${esc(w.mastery)}</span>` : ""}</span>
-          <div class="flex-row">
-            <button class="roll-btn" onclick="addRoll(${jsArg((w.name) + ' Attack')}, '1d20${w.attack}')">Atk ${w.attack}</button>
-            <button class="roll-btn" style="border-color:var(--pink); color:#ff96c8;" onclick="addRoll(${jsArg((w.name) + ' Damage')}, ${jsArg(w.damage)})">Dmg ${esc(w.damage)} ${esc(w.type)}</button>
-          </div>
-        </div>
-        <div class="entry-meta">
-          <span>Range: ${esc(w.range)}</span>
-          ${w.ammo ? `<span>${esc(w.ammo)}</span>` : ""}
-          <span>${esc(w.props)}</span>
-        </div>
-      </div>
-    `).join("") || `<div class="muted">No weapons equipped. Add weapons in the Wizard (Step 5).</div>`}
-
-    ${d.cls.scalingDie ? `<div class="notice" style="margin-top:10px;"><strong>Scaling Class Die (Lv ${d.lv}):</strong> ${getTieredValue(d.cls.scalingDie, d.lv, "1d6")} <button class="roll-btn" style="margin-left:8px;" onclick="addRoll(${jsArg((d.cls.name) + ' Die')}, '${getTieredValue(d.cls.scalingDie, d.lv, '1d6')}')">Roll</button></div>` : ""}
-  `;
-}
-
-function renderTabSpells(d) {
-  const ch = state.char;
-  const allKnown = Array.from(new Set([...(ch.cantrips || []), ...(ch.preparedSpells || []), ...d.alwaysPrepared]));
-  const effAb = d.spellAb || "Int";
-  const effAtk = d.pb + d.mods[effAb];
-  const effDC = 8 + d.pb + d.mods[effAb];
-
-  return `
-    <div class="grid-3" style="margin-bottom:12px;">
-      <div class="stat-tile"><div class="lbl">Spell Ability</div><div class="val" style="font-size:18px;">${effAb}</div><div class="sub">${esc(d.cls.spellFocus || "Standard Focus")}</div></div>
-      <div class="stat-tile"><div class="lbl">Spell Save DC</div><div class="val">${effDC}</div><div class="sub">8 + PB + ${effAb}</div></div>
-      <div class="stat-tile"><div class="lbl">Spell Attack</div><div class="val"><button class="roll-btn" style="font-size:16px;" onclick="addRoll('Spell Attack', '1d20${signed(effAtk)}')">${signed(effAtk)}</button></div><div class="sub">Click to roll</div></div>
-    </div>
-
-    ${d.spellSlots.length ? `
-      <div class="entry" style="margin-bottom:12px;">
-        <div class="entry-title" style="margin-bottom:6px;">Spell Slots (Click pips to expend / restore)</div>
-        ${d.spellSlots.map(s => {
-          const used = Number(ch.slotUsed[String(s.level)]) || 0;
-          const avail = Math.max(0, s.max - used);
-          return `<div class="flex-between" style="margin:4px 0;">
-            <span><strong>${esc(s.label)}</strong> (${avail}/${s.max})</span>
-            <div class="pip-group">${Array.from({length: s.max}, (_, i) => `
-              <button class="pip ${i < avail ? '' : 'used'}" onclick="toggleSlotPip(${s.level}, ${i}, ${s.max})"></button>
-            `).join("")}</div>
-          </div>`;
-        }).join("")}
-      </div>` : ""}
-
-    <div class="flex-row" style="margin-bottom:10px;">
-      <select id="quickAddSpell" style="flex:1;">
-        ${Object.entries(GAME_DATA.spells).sort((a,b) => a[1].lvl - b[1].lvl || a[0].localeCompare(b[0])).map(([sn, s]) => `<option value="${esc(sn)}">${s.lvl === 0 ? "Cantrip" : "Lv " + s.lvl} · ${esc(sn)} (${s.school})</option>`).join("")}
-      </select>
-      <button class="btn-sm btn-cyan" onclick="quickAddSpell()">+ Add Spell</button>
-    </div>
-
-    ${[0,1,2,3,4,5,6,7,8,9].map(lvl => {
-      const list = allKnown.filter(sn => (GAME_DATA.spells[sn] ? GAME_DATA.spells[sn].lvl : 1) === lvl);
-      if (!list.length) return "";
-      return `<h3>${lvl === 0 ? "Cantrips" : `Level ${lvl} Spells`}</h3>` + list.map(sn => {
-        const sp = GAME_DATA.spells[sn];
-        const isAuto = d.alwaysPrepared.includes(sn);
-        return `<div class="entry">
-          <div class="entry-head">
-            <span class="entry-title">${esc(sn)} ${isAuto ? `<span class="badge badge-gold">Always Prepared</span>` : ""}</span>
-            <div class="flex-row">
-              ${sp && sp.attack === "SPELL" ? `<button class="roll-btn" onclick="addRoll(${jsArg((sn) + ' Atk')}, '1d20${signed(effAtk)}')">Atk ${signed(effAtk)}</button>` : ""}
-              ${sp && sp.damage && /\d+d\d+/.test(sp.damage) ? `<button class="roll-btn" style="border-color:var(--pink); color:#ff96c8;" onclick="addRoll(${jsArg((sn) + ' Dmg')}, '${esc(sp.damage.split('+')[0])}')">${esc(sp.damage)} ${esc(sp.type || '')}</button>` : ""}
-              ${!isAuto ? `<button class="btn-sm btn-danger" onclick="removeSpell(${jsArg(sn)})">✕</button>` : ""}
-            </div>
-          </div>
-          ${sp ? `<div class="entry-meta">
-            <span>${esc(sp.school)}</span><span>Cost: ${esc(sp.cost)}</span><span>Range: ${esc(sp.range)}</span><span>Duration: ${esc(sp.duration)}</span>
-            ${sp.effect ? `<span style="color:var(--cyan);">${esc(sp.effect)}</span>` : ""}
-          </div>
-          <div class="entry-desc">${esc(sp.desc)}${sp.upcast ? ` <em>Upcast: ${esc(sp.upcast)}</em>` : ""}</div>` : ""}
-        </div>`;
-      }).join("");
-    }).join("") || `<div class="muted">No spells selected yet.</div>`}
-  `;
-}
-
-function renderTabFeatures(d) {
-  const ch = state.char;
-  return `
-    <h3>Class & Subclass Features (${esc(d.cls.name)}${ch.subclass ? ` · ${esc(ch.subclass)}` : ""})</h3>
-    ${ch.lv1ClassChoice ? `<div class="entry"><div class="entry-title">${esc(d.cls.lv1Choice ? d.cls.lv1Choice.label : "Specialty")}: ${esc(ch.lv1ClassChoice)}</div></div>` : ""}
-    ${ch.subclassSubChoice && d.sub && d.sub.subChoice ? `<div class="entry"><div class="entry-title">${esc(d.sub.subChoice.label)}: ${esc(ch.subclassSubChoice)}</div></div>` : ""}
-    ${d.unlockedFeatures.map(f => `
-      <div class="entry">
-        <div class="entry-head"><span class="entry-title">${esc(f.name)}</span><span class="badge">${esc(f.source)} Lv ${f.level}</span></div>
-        <div class="entry-desc">${esc(f.desc)}</div>
-      </div>
-    `).join("")}
-
-    ${(ch.classOptions || []).length ? `
-      <h3>${esc(d.cls.choicePool ? d.cls.choicePool.label : "Class Options")}</h3>
-      <div class="chip-list" style="margin-bottom:10px;">${ch.classOptions.map(o => `<span class="badge badge-cyan">${esc(o)}</span>`).join("")}</div>
-    ` : ""}
-
-    <h3>Species Traits (${esc(ch.species)})</h3>
-    ${ch.speciesSubChoice && d.sp.subChoice ? `<div class="entry"><div class="entry-title">${esc(d.sp.subChoice.label)}: ${esc(ch.speciesSubChoice)}</div></div>` : ""}
-    ${(d.sp.traits || []).map(t => `
-      <div class="entry"><div class="entry-title">${esc(t.name)}</div><div class="entry-desc">${esc(t.desc)}</div></div>
-    `).join("")}
-
-    <h3>Feats & Fighting Styles</h3>
-    ${(ch.fightingStyles || []).map(fs => {
-      const fObj = GAME_DATA.classOptions.fighting_styles.find(x => x.name === fs);
-      return `<div class="entry"><div class="entry-title">Fighting Style: ${esc(fs)}</div><div class="entry-desc">${esc(fObj ? fObj.desc : "")}</div></div>`;
-    }).join("")}
-    ${d.allFeats.map(fn => {
-      const fObj = GAME_DATA.feats[fn] || GAME_DATA.classOptions.epic_boons.find(b => b.name === fn);
-      return `<div class="entry"><div class="entry-title">${esc(fn)}</div><div class="entry-desc">${esc(fObj ? fObj.desc : "")}</div></div>`;
-    }).join("")}
-  `;
-}
-
-function renderTabGear(d) {
-  const ch = state.char;
-  return `
-    <div class="grid-2" style="margin-bottom:12px;">
-      <div class="entry">
-        <div class="entry-title">Proficiencies & Defenses</div>
-        <div class="entry-desc">
-          <strong>Armor:</strong> ${esc(d.cls.armor)}<br/>
-          <strong>Weapons:</strong> ${esc(d.cls.weapons)}<br/>
-          <strong>Tools:</strong> ${esc([d.cls.tools !== "None" ? d.cls.tools : "", ch.tools].filter(Boolean).join(", ") || "None")}<br/>
-          <strong>Vehicles:</strong> ${esc((ch.vehicles || []).join(", ") || "None")}<br/>
-          <strong>Languages:</strong> ${esc((ch.languages || []).join(", "))}<br/>
-          <strong>Senses:</strong> ${esc(d.senses || "Normal")}<br/>
-          <strong>Resistances:</strong> ${esc(d.resistances.join(", ") || "None")}
-        </div>
-      </div>
-      <div class="entry">
-        <div class="entry-title">Outrunning Gear & Mods</div>
-        <div class="entry-desc">
-          <strong>Armor:</strong> ${esc(ch.armor)}${(ch.armorMods || []).length ? ` (${esc(ch.armorMods.join(", "))})` : ""}${ch.shield ? " + Shield" : ""}<br/>
-          <strong>Gear:</strong> ${esc((ch.gear || []).join(", ") || "None")}
-        </div>
-        <div class="flex-row" style="margin-top:8px;">
-          <input id="newGearInput" placeholder="Add gear item..." style="flex:1;" />
-          <button class="btn-sm" onclick="addGearItem()">+ Add</button>
-        </div>
-      </div>
-    </div>
-
-    <h3>Faction Reputation</h3>
-    <div class="grid-3" style="margin-bottom:12px;">
-      ${GAME_DATA.factions.map(fac => `
-        <div style="background:#101022; border:1px solid var(--border); border-radius:6px; padding:6px 8px;">
-          <div style="font-size:11px; color:var(--muted); margin-bottom:3px;">${esc(fac)}</div>
-          <input value="${esc((ch.factionRep || {})[fac] || '')}" placeholder="Neutral (0)" style="padding:4px 6px; font-size:12px;" onchange="setFactionRep(${jsArg(fac)}, this.value)" />
-        </div>
-      `).join("")}
-    </div>
-
-    <h3>Progression Log</h3>
-    <div class="entry">
-      ${(ch.levelLog || []).map(l => `<div class="muted">• ${esc(l)}</div>`).join("")}
-    </div>
-  `;
 }
 
 // ============================================================================
@@ -2139,7 +1739,7 @@ function renderTabGear(d) {
 // ============================================================================
 function renderLevelModal(d) {
   const lm = state.levelModal;
-  if (!lm) return "";
+  if (!lm || !d.cls) return "";
   const ch = state.char;
   const cls = d.cls;
   const newPb = pbForLevel(lm.newLv);
@@ -2160,11 +1760,10 @@ function renderLevelModal(d) {
   <div class="modal-backdrop">
     <div class="modal">
       <div class="modal-header">
-        <h2>⚡ Level Up: ${esc(ch.name)} (${esc(cls.name)} Level ${ch.level} → Level ${lm.newLv})</h2>
+        <h2>⚡ Level Up: ${esc(ch.name || "Outrunner")} (${esc(cls.name)} Level ${ch.level} → Level ${lm.newLv})</h2>
         <button class="btn-sm" onclick="closeLevelModal()">✕</button>
       </div>
 
-      <!-- 1. HIT POINTS -->
       <div class="entry">
         <div class="entry-head">
           <span class="entry-title">1. Hit Points Increase (d${cls.hitDie} + CON ${signed(d.mods.Con)}${extraPerLv ? ` + ${extraPerLv} bonus` : ""})</span>
@@ -2177,14 +1776,12 @@ function renderLevelModal(d) {
         </div>
       </div>
 
-      <!-- 2. AUTOMATIC GAINS -->
       <div class="entry">
         <div class="entry-title" style="margin-bottom:4px;">2. Automatic Gains at Level ${lm.newLv}</div>
         ${newPb > d.pb ? `<div class="badge badge-gold" style="margin-bottom:6px;">Proficiency Bonus Increases: +${d.pb} → +${newPb}</div>` : ""}
         ${unlockedNow.map(f => `<div class="entry-desc" style="margin-bottom:4px;"><strong>${esc(f.name)}:</strong> ${esc(f.desc)}</div>`).join("") || `<div class="muted">Spell slot / Hit Die scaling level.</div>`}
       </div>
 
-      <!-- 3. SUBCLASS AT LEVEL 3 -->
       ${lm.needsSubclass ? `
         <div class="entry">
           <div class="entry-title" style="margin-bottom:6px;">3. Choose Your ${esc(cls.name)} Subclass</div>
@@ -2206,7 +1803,6 @@ function renderLevelModal(d) {
           ${sub && sub.features && sub.features["3"] ? `<div class="muted" style="margin-top:6px;">${sub.features["3"].map(f => `<strong>${esc(f.name)}:</strong> ${esc(f.desc)}`).join("<br/>")}</div>` : ""}
         </div>` : ""}
 
-      <!-- 4. FIGHTING STYLE (Lv 2 Enforcer / Tracer) -->
       ${lm.needsFightingStyle ? `
         <div class="entry">
           <div class="entry-title" style="margin-bottom:6px;">Choose Fighting Style</div>
@@ -2215,7 +1811,6 @@ function renderLevelModal(d) {
           </select>
         </div>` : ""}
 
-      <!-- 5. ASI / FEAT -->
       ${lm.needsAsi ? `
         <div class="entry">
           <div class="entry-title" style="margin-bottom:6px;">Ability Score Improvement or Feat</div>
@@ -2246,7 +1841,6 @@ function renderLevelModal(d) {
           `}
         </div>` : ""}
 
-      <!-- 6. EPIC BOON (Lv 19) -->
       ${lm.needsEpicBoon ? `
         <div class="entry">
           <div class="entry-title" style="margin-bottom:6px;">Level 19 Epic Boon</div>
@@ -2261,7 +1855,6 @@ function renderLevelModal(d) {
           <div class="muted" style="margin-top:5px;">${esc((GAME_DATA.classOptions.epic_boons.find(b => b.name === lm.boonPick) || {}).desc || "")}</div>
         </div>` : ""}
 
-      <!-- 7. CLASS OPTIONS / MASTERIES / EXPERTISE -->
       ${lm.optGain > 0 && cls.choicePool ? `
         <div class="entry">
           <div class="entry-title" style="margin-bottom:6px;">Pick ${lm.optGain} New ${esc(cls.choicePool.label)} (${lm.newOptions.length}/${lm.optGain})</div>
@@ -2292,7 +1885,6 @@ function renderLevelModal(d) {
           </div>
         </div>` : ""}
 
-      <!-- 8. NEW SPELLS -->
       ${lm.cantripGain > 0 ? `
         <div class="entry">
           <div class="entry-title" style="margin-bottom:6px;">Learn ${lm.cantripGain} New Cantrip (${lm.newCantrips.length}/${lm.cantripGain})</div>
@@ -2311,33 +1903,9 @@ function renderLevelModal(d) {
 
       <div class="flex-between" style="margin-top:14px;">
         <button onclick="closeLevelModal()">Cancel</button>
-        <button class="btn-gold" onclick="confirmLevelUp()">⚡ Confirm Level ${lm.newLv} & Update Sheet</button>
+        <button class="btn-gold" onclick="confirmLevelUp()">⚡ Confirm Level ${lm.newLv}</button>
       </div>
     </div>
-  </div>`;
-}
-
-function renderRollDrawer() {
-  if (!state.rollLog.length) return "";
-  return `<div class="roll-drawer">
-    <div class="roll-drawer-head">
-      <strong style="font-size:12px; color:var(--cyan);">🎲 Dice Roll Log</strong>
-      <div class="flex-row">
-        <button class="btn-sm" onclick="state.rollDrawerOpen = !state.rollDrawerOpen; render();">${state.rollDrawerOpen ? "Hide" : "Show"}</button>
-        <button class="btn-sm" onclick="state.rollLog = []; render();">Clear</button>
-      </div>
-    </div>
-    ${state.rollDrawerOpen ? `<div class="roll-log-list">
-      ${state.rollLog.map(r => `
-        <div class="roll-item">
-          <div>
-            <strong>${esc(r.label)}</strong>
-            <div class="muted" style="font-size:11px;">${esc(r.expr)} → ${esc(r.detail)}</div>
-          </div>
-          <div class="roll-total ${r.isCrit ? 'crit' : r.isFumble ? 'fumble' : ''}">${r.total}</div>
-        </div>
-      `).join("")}
-    </div>` : ""}
   </div>`;
 }
 
@@ -2345,34 +1913,48 @@ function render() {
   const d = computeDerived(state.char);
   document.getElementById("app").innerHTML = `
     ${renderTopbar(d)}
-    ${state.mode === "wizard" ? renderWizard(d) : renderSheet(d)}
+    ${renderWizard(d)}
     ${renderLevelModal(d)}
-    ${renderRollDrawer()}
   `;
 }
 
 // ============================================================================
 // EVENT HANDLERS
 // ============================================================================
-window.setMode = (m) => { state.mode = m; render(); };
 window.setStep = (i) => { state.wizardStep = i; render(); };
-window.setSheetTab = (t) => { state.sheetTab = t; render(); };
-window.setAdvMode = (m) => { state.advMode = m; render(); };
 window.updateField = (k, v) => { state.char[k] = v; render(); };
+// Silent updater for text inputs/textareas so typing NEVER loses focus!
+window.updateFieldSilent = (k, v) => { state.char[k] = v; };
+window.updateNameSilent = (v) => {
+  state.char.name = v;
+  const el = document.getElementById("summaryCharName");
+  if (el) el.innerHTML = v ? esc(v) : '<span class="muted">Unnamed Outrunner</span>';
+};
 
 window.onSpeciesChange = (spName) => {
-  const sp = GAME_DATA.species[spName];
   state.char.species = spName;
+  const sp = GAME_DATA.species[spName];
+  if (!sp) {
+    state.char.speciesSubChoice = "";
+    state.char.speciesSkill = "";
+    render();
+    return;
+  }
   state.char.size = (sp.sizes && sp.sizes[0]) || "Medium";
   if (sp.homeworld && sp.homeworld !== "Any" && sp.homeworld !== "Nomadic" && sp.homeworld !== "Agathos") state.char.homeworld = sp.homeworld;
   state.char.speciesSubChoice = sp.subChoice ? sp.subChoice.options[0] : "";
-  state.char.speciesSkill = sp.skillChoice ? (sp.skillChoice[0] === "ALL" ? "Perception" : sp.skillChoice[0]) : "";
+  state.char.speciesSkill = sp.skillChoice ? (sp.skillChoice[0] === "ALL" ? "" : sp.skillChoice[0]) : "";
   render();
 };
 
 window.onBackgroundChange = (bgName) => {
-  const bg = GAME_DATA.backgrounds[bgName];
   state.char.background = bgName;
+  const bg = GAME_DATA.backgrounds[bgName];
+  if (!bg) {
+    state.char.bgSkills = [];
+    render();
+    return;
+  }
   state.char.originFeat = bg.feat;
   state.char.bgSkills = bg.skills.slice(0, bg.skillCount);
   state.char.tools = bg.tool;
@@ -2380,43 +1962,55 @@ window.onBackgroundChange = (bgName) => {
 };
 
 window.onClassChange = (clsName) => {
-  const cls = GAME_DATA.classes[clsName];
   state.char.className = clsName;
+  const cls = GAME_DATA.classes[clsName];
+  if (!cls) {
+    state.char.primaryAbility = "";
+    state.char.lv1ClassChoice = "";
+    state.char.subclass = "";
+    state.char.subclassSubChoice = "";
+    state.char.classSkills = [];
+    state.char.hpRolls = [];
+    render();
+    return;
+  }
   state.char.primaryAbility = cls.primaryAbilityChoice ? cls.primaryAbilityChoice[0] : (cls.primaryAbility ? cls.primaryAbility[0] : "Str");
   state.char.lv1ClassChoice = cls.lv1Choice ? cls.lv1Choice.options[0] : "";
   state.char.subclass = "";
   state.char.subclassSubChoice = "";
-  state.char.classSkills = (cls.skillChoices[0] === "ALL" ? ["Performance", "Persuasion", "Perception"] : cls.skillChoices).slice(0, cls.skillCount);
+  state.char.classSkills = [];
   state.char.hpRolls = [cls.hitDie];
   for (let i = 1; i < state.char.level; i++) state.char.hpRolls.push(Math.floor(cls.hitDie / 2) + 1);
   state.char.cantrips = [];
   state.char.preparedSpells = [];
   state.char.classOptions = [];
   state.char.fightingStyles = clsName === "Soldier" ? ["Defense"] : [];
-  const d = computeDerived(state.char);
-  state.char.currentHp = d.maxHp;
   render();
 };
 
 window.onSubclassChange = (sc) => {
   state.char.subclass = sc;
-  const sub = GAME_DATA.classes[state.char.className].subclasses[sc];
+  const cls = GAME_DATA.classes[state.char.className];
+  const sub = cls && cls.subclasses ? cls.subclasses[sc] : null;
   state.char.subclassSubChoice = sub && sub.subChoice ? sub.subChoice.options[0] : "";
   render();
 };
 
 window.setQuickLevel = (val) => {
   const lv = Math.max(1, Math.min(20, parseInt(val, 10) || 1));
-  const cls = GAME_DATA.classes[state.char.className];
   state.char.level = lv;
-  while (state.char.hpRolls.length < lv) state.char.hpRolls.push(Math.floor(cls.hitDie / 2) + 1);
-  state.char.hpRolls = state.char.hpRolls.slice(0, lv);
-  state.char.currentHp = computeDerived(state.char).maxHp;
+  const cls = GAME_DATA.classes[state.char.className];
+  if (cls) {
+    if (!state.char.hpRolls.length) state.char.hpRolls.push(cls.hitDie);
+    while (state.char.hpRolls.length < lv) state.char.hpRolls.push(Math.floor(cls.hitDie / 2) + 1);
+    state.char.hpRolls = state.char.hpRolls.slice(0, lv);
+  }
   render();
 };
 
 window.toggleBgSkill = (sk) => {
   const bg = GAME_DATA.backgrounds[state.char.background];
+  if (!bg) return;
   const arr = state.char.bgSkills || [];
   if (arr.includes(sk)) state.char.bgSkills = arr.filter(x => x !== sk);
   else if (arr.length < bg.skillCount) state.char.bgSkills = [...arr, sk];
@@ -2457,7 +2051,6 @@ window.setStatMethod = (m) => {
 window.applyStandardArray = () => {
   state.char.statMethod = "standard";
   ABILITIES.forEach((ab, i) => state.char.baseStats[ab] = STANDARD_ARRAY[i]);
-  state.char.currentHp = computeDerived(state.char).maxHp;
   render();
 };
 window.roll4d6Stats = () => {
@@ -2466,7 +2059,6 @@ window.roll4d6Stats = () => {
     const r = [rollDie(6), rollDie(6), rollDie(6), rollDie(6)].sort((a,b)=>a-b);
     state.char.baseStats[ab] = r[1] + r[2] + r[3];
   });
-  state.char.currentHp = computeDerived(state.char).maxHp;
   showToast("Rolled 4d6 drop lowest for all 6 ability scores!");
   render();
 };
@@ -2474,12 +2066,10 @@ window.adjBaseStat = (ab, delta) => {
   const next = (state.char.baseStats[ab] || 10) + delta;
   if (next < 8 || next > 15) return;
   state.char.baseStats[ab] = next;
-  state.char.currentHp = computeDerived(state.char).maxHp;
   render();
 };
 window.setBaseStat = (ab, val) => {
   state.char.baseStats[ab] = Math.max(3, Math.min(20, parseInt(val, 10) || 10));
-  state.char.currentHp = computeDerived(state.char).maxHp;
   render();
 };
 
@@ -2505,72 +2095,6 @@ window.addGearItem = () => {
 window.setFactionRep = (fac, val) => {
   if (!state.char.factionRep) state.char.factionRep = {};
   state.char.factionRep[fac] = val;
-};
-
-window.quickAddSpell = () => {
-  const sel = document.getElementById("quickAddSpell");
-  if (!sel || !sel.value) return;
-  const sp = GAME_DATA.spells[sel.value];
-  if (sp && sp.lvl === 0) {
-    if (!state.char.cantrips.includes(sel.value)) state.char.cantrips.push(sel.value);
-  } else {
-    if (!state.char.preparedSpells.includes(sel.value)) state.char.preparedSpells.push(sel.value);
-  }
-  render();
-};
-window.removeSpell = (sn) => {
-  state.char.cantrips = state.char.cantrips.filter(x => x !== sn);
-  state.char.preparedSpells = state.char.preparedSpells.filter(x => x !== sn);
-  render();
-};
-
-window.toggleInspiration = () => { state.char.heroicInspiration = !state.char.heroicInspiration; render(); };
-window.adjHp = (delta) => {
-  const maxHp = computeDerived(state.char).maxHp;
-  state.char.currentHp = Math.max(0, Math.min(maxHp, state.char.currentHp + delta));
-  render();
-};
-window.adjAmmo = (delta) => {
-  state.char.ammo = Math.max(0, Math.min(state.char.ammoMax || 99, (state.char.ammo || 0) + delta));
-  render();
-};
-window.adjClassPool = (delta) => {
-  const max = computeDerived(state.char).resourceMax;
-  state.char.classPoolUsed = Math.max(0, Math.min(max, (state.char.classPoolUsed || 0) + delta));
-  render();
-};
-window.toggleClassPoolPip = (idx, max) => {
-  const avail = max - (state.char.classPoolUsed || 0);
-  state.char.classPoolUsed = idx < avail ? max - idx : max - (idx + 1);
-  render();
-};
-window.toggleSlotPip = (lvl, idx, max) => {
-  const used = Number(state.char.slotUsed[String(lvl)]) || 0;
-  const avail = max - used;
-  state.char.slotUsed[String(lvl)] = idx < avail ? max - idx : max - (idx + 1);
-  render();
-};
-window.setExhaustion = (v) => { state.char.exhaustion = Math.max(0, Math.min(6, v)); render(); };
-window.toggleDeathSave = (kind, val) => {
-  state.char.deathSaves[kind] = state.char.deathSaves[kind] === val ? val - 1 : val;
-  render();
-};
-window.cycleSkillProf = (name) => {
-  const ch = state.char;
-  const inExtra = (ch.extraSkills || []).includes(name);
-  const inAny = (ch.classSkills || []).includes(name) || (ch.bgSkills || []).includes(name) || ch.bgTechSkill === name || ch.speciesSkill === name || inExtra;
-  const inExp = (ch.expertiseSkills || []).includes(name);
-  if (!inAny) {
-    ch.extraSkills = [...(ch.extraSkills || []), name];
-  } else if (!inExp) {
-    ch.expertiseSkills = [...(ch.expertiseSkills || []), name];
-  } else {
-    ch.expertiseSkills = ch.expertiseSkills.filter(x => x !== name);
-    ch.extraSkills = (ch.extraSkills || []).filter(x => x !== name);
-    ch.classSkills = (ch.classSkills || []).filter(x => x !== name);
-    ch.bgSkills = (ch.bgSkills || []).filter(x => x !== name);
-  }
-  render();
 };
 
 // Level Modal handlers
@@ -2616,8 +2140,7 @@ document.getElementById("importFileInput").addEventListener("change", (ev) => {
   reader.onload = () => {
     try {
       state.char = importFromFileText(String(reader.result || ""));
-      state.mode = "sheet";
-      showToast(`Imported ${state.char.name} (Level ${state.char.level} ${state.char.className}) — ready to play or Level Up!`);
+      showToast(`Imported ${state.char.name || "character"} (Level ${state.char.level} ${state.char.className || ""}) — ready to edit or click ⚡ Level Up!`);
       render();
     } catch (err) {
       showToast("Import error: " + err.message);
@@ -2630,9 +2153,7 @@ window.applyClassPackage = applyClassPackage;
 window.openLevelUpModal = openLevelUpModal;
 window.confirmLevelUp = confirmLevelUp;
 window.undoLevelUp = undoLevelUp;
-window.doShortRest = doShortRest;
-window.doLongRest = doLongRest;
-window.addRoll = addRoll;
+window.resetCharacter = resetCharacter;
 
 render();
 </script>
