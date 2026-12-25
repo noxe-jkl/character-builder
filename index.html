@@ -1616,6 +1616,42 @@ function buildActiveCombatAbilities(ch, d) {
   return { extraActions, bonusActions, reactions };
 }
 
+function buildAmmoTrackerRows(ch) {
+  const rows = [];
+  const counts = {};
+  for (const wn of (ch.weapons || [])) {
+    const w = GAME_DATA.weapons[wn];
+    if (!w) continue;
+    counts[wn] = (counts[wn] || 0) + 1;
+    const suffix = counts[wn] > 1 ? ` #${counts[wn]}` : "";
+    if (w.ammo) {
+      const unit = w.props.includes("Power Cell") ? "Shots" : w.props.includes("Shells") ? "Shells" : "Bullets";
+      rows.push({ name: `${wn}${suffix} (${unit})`, max: w.ammo, used: 0 });
+    } else if (ch.poweredWeapons && w.pwrDmg) {
+      rows.push({ name: `${wn}${suffix} (Power Cell)`, max: 25, used: 0 });
+    }
+  }
+  let spareCells = 0, spareShells = 0, spareBullets = 0;
+  for (const raw of (ch.gear || [])) {
+    const g = String(raw || "").trim();
+    let m;
+    if (/power\s+cells?/i.test(g)) {
+      m = g.match(/^(\d+)\s+/);
+      spareCells += m ? parseInt(m[1], 10) : 1;
+    } else if (/shells?/i.test(g)) {
+      m = g.match(/^(\d+)\s+shells?/i) || g.match(/shells?\s*\((\d+)\)/i);
+      spareShells += m ? parseInt(m[1], 10) : 10;
+    } else if (/bullets?/i.test(g)) {
+      m = g.match(/^(\d+)\s+bullets?/i) || g.match(/bullets?\s*\((\d+)\)/i);
+      spareBullets += m ? parseInt(m[1], 10) : 25;
+    }
+  }
+  if (spareCells > 0) rows.push({ name: "Spare Power Cells", max: spareCells, used: 0 });
+  if (spareShells > 0) rows.push({ name: "Spare Shells", max: spareShells, used: 0 });
+  if (spareBullets > 0) rows.push({ name: "Spare Bullets", max: spareBullets, used: 0 });
+  return rows;
+}
+
 function buildAtlasMarkdown(ch) {
   const d = computeDerived(ch);
   const lines = [];
