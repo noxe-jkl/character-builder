@@ -1002,7 +1002,13 @@ function computeDerived(ch) {
       type: w.type,
       mastery: w.mastery,
       hasMastery,
-      ammo: w.ammo ? `${w.ammo} shots` : (w.pwrDmg ? "Powered (25/cell)" : ""),
+      ammo: w.ammo
+        ? (w.props.includes("Power Cell") ? `${w.ammo}/cell` : w.props.includes("Shells") ? `${w.ammo} shells` : `${w.ammo} rounds`)
+        : (w.pwrDmg ? "25/cell" : ""),
+      dmgMod: dmgMod,
+      baseDmg: w.dmg,
+      pwrDmg: w.pwrDmg || "",
+      statMod: statMod,
       props: w.props
     };
   });
@@ -1190,22 +1196,33 @@ function extractAreaPhrase(text) {
   return "";
 }
 
-function extractConditionsClause(text) {
+const WEAPON_MASTERY_DESC = {
+  Cleave: "On a hit, make a free melee attack against a second creature within 5 ft. of the target (no ability mod to damage).",
+  Collateral: "On a hit, deal damage equal to your ability modifier to a second creature within 5 ft. of the target.",
+  Graze: "On a miss, deal damage equal to your ability modifier.",
+  Nick: "Make the extra Light weapon attack as part of the Attack action instead of a Bonus Action (1/turn).",
+  Push: "On a hit, push a Large or smaller target up to 10 ft. away.",
+  Sap: "On a hit, the target has Disadvantage on its next attack roll before your next turn.",
+  Slow: "On a hit, reduce the target's Speed by 10 ft. until the start of your next turn.",
+  Topple: "On a hit, target makes a DC {DC} CON save or falls Prone.",
+  Vex: "On a hit, gain Advantage on your next attack roll against this target before the end of your next turn."
+};
+
+function extractConditionName(text) {
   const s = String(text || "");
   if (/\b(?:end|cure|remove|clear|suppress|immune|immunity|adv\s+vs)\b/i.test(s)) return "";
-  const found = [];
   for (const c of COND_LIST) {
     if (c === "Invisible") continue;
-    if (new RegExp(`\\b${c}\\b`).test(s)) found.push(c);
+    if (new RegExp(`\\b${c}\\b`).test(s)) return c;
   }
-  if (!found.length) return "";
-  return ` and has the ${found[0]} condition`;
+  return "";
 }
 
-function formatWeaponCombatPlusText(w, wObj) {
+function formatWeaponCombatPlusText(w, wObj, pb) {
   const isMelee = wObj ? wObj.cat.includes("Melee") : true;
-  const isThrown = wObj ? wObj.props.includes("Thrown") : false;
-  const isReach = wObj ? wObj.props.includes("Reach") : false;
+  const props = wObj ? (wObj.props || "") : (w.props || "");
+  const isThrown = props.includes("Thrown");
+  const isReach = props.includes("Reach");
   const reachStr = isReach ? "10 ft." : "5 ft.";
   const dmgPretty = prettyDice(w.damage);
   const avg = calcDiceAvg(w.damage);
@@ -1214,19 +1231,94 @@ function formatWeaponCombatPlusText(w, wObj) {
   if (isMelee && isThrown) {
     const rMatch = String(w.range || "").match(/(\d+\/\d+)/);
     const throwRng = rMatch ? `${rMatch[1]} ft.` : "20/60 ft.";
-    atkHeader = `Melee or Ranged Attack Roll: ${w.attack}, reach ${reachStr} or range ${throwRng}.`;
+    atkHeader = `Melee or Ranged Attack Roll: ${w.attack}, reach ${reachStr} or range ${throwRng}`;
   } else if (isMelee) {
-    atkHeader = `Melee Attack Roll: ${w.attack}, reach ${reachStr}.`;
+    atkHeader = `Melee Attack Roll: ${w.attack}, reach ${reachStr}`;
   } else {
     const rClean = String(w.range || "80/320 ft.").replace(/\.$/, "");
     atkHeader = `Ranged Attack Roll: ${w.attack}, range ${rClean}.`;
   }
+  if (!atkHeader.endsWith(".")) atkHeader += ".";
 
-  const hitLine = `Hit: ${avg} (${dmgPretty}) ${w.type} damage.`;
-  const extras = [];
-  if (w.props) extras.push(w.props);
-  if (w.hasMastery && w.mastery) extras.push(`Mastery: ${w.mastery}`);
-  return `${atkHeader} ${hitLine}${extras.length ? ` (${extras.join("; ")})` : ""}`;
+  const lines = [`${atkHeader} Hit: ${avg} (${dmgPretty}) ${w.type} damage.`];
+  const details = [];
+  const dMod = typeof w.dmgMod === "number" ? w.dmgMod : 0;
+  const modStr = dMod !== 0 ? ` ${dMod > 0 ? "+" : "-"} ${Math.abs(dMod)}` : "";
+
+  const versM = props.match(/Versatile\s*\(([^)]+)\)/i);
+  const pwr2M = props.match(/Powered\s*\([^;]+;\s*([0-9d]+(?:\s+[A-Za-z]+)?)\)/i);
+  if (pwr2M && w.pwrDmg) {
+    const p2Die = pwr2M[1].split(/\s+/)[0];
+    details.push(`Two-Handed: ${p2Die}${modStr} ${w.type}${versM ? ` (${versM[1]}${modStr} unpowered)` : ""}.`);
+  } else if (versM) {
+    details.push(`Two-Handed: ${versM[1]}${modStr} ${w.type}.`);
+  }
+
+  if (wObj && wObj.pwrDmg && w.damage.startsWith(wObj.pwrDmg)) {
+    const unpwrType = ["Lightning", "Thunder", "Fire"].includes(w.type)
+      ? (w.name.includes("Maul") || w.name.includes("Sap") || w.name.includes("Knuckles") ? "Bludgeoning" : "Slashing")
+      : w.type;
+    details.push(`Unpowered: ${wObj.dmg}${modStr} ${unpwrType}.`);
+  }
+
+  if (props.includes("Close Quarters")) {
+    details.push("Close Quarters: No Disadvantage when an enemy is within 5 ft.");
+  }
+  if (w.hasMastery && w.mastery) {
+    const mDC = 8 + (pb || 2) + (typeof w.statMod === "number" ? w.statMod : dMod);
+    const mDesc = (WEAPON_MASTERY_DESC[w.mastery] || w.mastery).replace("{DC}", String(mDC));
+    details.push(`Mastery (${w.mastery}): ${mDesc}`);
+  }
+
+  if (props) {
+    const cleanProps = props
+      .replace(/Powered\s*\([^)]+\)/gi, "Powered")
+      .replace(/Versatile\s*\([^)]+\)/gi, "Versatile")
+      .replace(/Reload\s*\(([^)]+)\)/gi, "Reload $1")
+      .replace(/Scatter\s*\(([^)]+)\)/gi, "Scatter $1")
+      .replace(/Braced\b/g, "Braced (STR)")
+      .replace(/\.+$/, "");
+    details.push(`Properties: ${cleanProps}.`);
+  }
+
+  if (details.length) lines.push("", ...details);
+  return lines.join("\n");
+}
+
+function buildWeaponAltModeEntries(w, wObj) {
+  if (!wObj || !wObj.props) return [];
+  const out = [];
+  const props = wObj.props;
+  if (props.includes("Burst")) {
+    const versM = props.match(/Versatile\s*\(([^)]+)\)/i);
+    const baseDie = wObj.dmg;
+    const avg = calcDiceAvg(baseDie);
+    const twoHNote = versM ? ` (or ${versM[1]} two-handed)` : "";
+    out.push({
+      name: `${w.name} — Burst`,
+      range: w.range,
+      cost: "3 shots",
+      damage: baseDie,
+      type: w.type,
+      text: `Dexterity Saving Throw: DC 15, one second creature within 5 feet of your target. Failure: ${avg} (${baseDie}) ${w.type} damage${twoHNote}.\n\nSpend 3 shots when firing to spray an adjacent target.`
+    });
+  }
+  const scatM = props.match(/Scatter\s*\((\d+)\s*ft\.?\)/i);
+  if (scatM) {
+    const coneFt = scatM[1];
+    const baseDie = wObj.dmg;
+    const avg = calcDiceAvg(baseDie);
+    const ammoWord = props.includes("Shells") ? "2 shells" : "2 shots";
+    out.push({
+      name: `${w.name} — Scatter`,
+      range: `Self (${coneFt}-ft Cone)`,
+      cost: `Action · ${ammoWord}`,
+      damage: baseDie,
+      type: w.type,
+      text: `Dexterity Saving Throw: DC 15, each creature in a ${coneFt}-foot Cone. Failure: ${avg} (${baseDie}) ${w.type} damage.\n\nSpend ${ammoWord} to fire a cone blast (no attack roll).`
+    });
+  }
+  return out;
 }
 
 function formatSpellCombatPlusText(sName, spObj, effAtk, effDC, effMod, charLv, ch, isAuto) {
@@ -1236,23 +1328,24 @@ function formatSpellCombatPlusText(sName, spObj, effAtk, effDC, effMod, charLv, 
   const scaledDmg = isCantrip ? scaleCantripDice(spObj.damage, charLv) : spObj.damage;
   const dmgPhrase = formatDamagePhrase(scaledDmg, spObj.type, ch);
   const areaPhrase = extractAreaPhrase(combined);
-  const condClause = extractConditionsClause(spObj.effect || spObj.desc || "");
-  const parts = [];
+  const condName = extractConditionName(spObj.effect || spObj.desc || "");
+  const mechParts = [];
 
   if (spObj.type === "Healing" && scaledDmg) {
     if (/^\d+$/.test(String(scaledDmg).trim())) {
-      parts.push(`Target regains up to ${scaledDmg} Hit Points.`);
+      mechParts.push(`Target regains up to ${scaledDmg} Hit Points.`);
     } else {
       const healExpr = effMod ? `${scaledDmg}${signed(effMod)}` : scaledDmg;
       const avg = calcDiceAvg(healExpr);
-      parts.push(`Target regains ${avg} (${prettyDice(healExpr)}) Hit Points.`);
+      mechParts.push(`Target regains ${avg} (${prettyDice(healExpr)}) Hit Points.`);
     }
   } else if (spObj.attack === "SPELL") {
     const isMeleeSpell = /^Touch$/i.test(String(spObj.range || "").trim()) || /\bMelee spell attack\b/i.test(combined);
     const rngStr = isMeleeSpell ? "reach 5 ft." : `range ${String(spObj.range || "60 ft.").replace(/\.$/, "")}`;
     const atkKind = isMeleeSpell ? "Melee Attack Roll" : "Ranged Attack Roll";
-    const hitBody = dmgPhrase ? `Hit: ${dmgPhrase}${condClause}.` : `Hit: Weapon attack using spellcasting ability.`;
-    parts.push(`${atkKind}: ${signed(effAtk)}, ${rngStr}. ${hitBody}`);
+    const condAdd = condName ? ` and has the ${condName} condition` : "";
+    const hitBody = dmgPhrase ? `Hit: ${dmgPhrase}${condAdd}.` : `Hit: Weapon attack using spellcasting ability.`;
+    mechParts.push(`${atkKind}: ${signed(effAtk)}, ${rngStr}. ${hitBody}`);
   } else {
     const saveM = combined.match(/\b(STR|DEX|CON|INT|WIS|CHA)\s+save\b/i);
     if (saveM) {
@@ -1263,28 +1356,29 @@ function formatSpellCombatPlusText(sName, spObj, effAtk, effDC, effMod, charLv, 
         : `one creature within ${rngClean.replace(/^Self.*$/i, "30 feet")}`;
       let failStr = "";
       if (dmgPhrase) {
-        failStr = `Failure: ${dmgPhrase}${condClause}.`;
+        const condAdd = condName ? ` and has the ${condName} condition` : "";
+        failStr = `Failure: ${dmgPhrase}${condAdd}.`;
         if (!isCantrip && !/no half/i.test(combined)) failStr += " Success: Half damage.";
-      } else if (condClause) {
-        failStr = `Failure: The target${condClause}.`;
+      } else if (condName) {
+        failStr = `Failure: The target has the ${condName} condition.`;
       }
-      parts.push(`${abName} Saving Throw: DC ${effDC}, ${targetClause}.${failStr ? ` ${failStr}` : ""}`);
+      mechParts.push(`${abName} Saving Throw: DC ${effDC}, ${targetClause}.${failStr ? ` ${failStr}` : ""}`);
     } else if (areaPhrase) {
-      parts.push(`Affects ${areaPhrase}.${dmgPhrase ? ` Deals ${dmgPhrase}.` : ""}`);
+      mechParts.push(`Affects ${areaPhrase}.${dmgPhrase ? ` Deals ${dmgPhrase}.` : ""}`);
     }
   }
 
   const teleM = combined.match(/\bteleport(?:\s+up\s+to)?\s+(\d+)\s*(?:ft\.?|feet)/i);
   if (teleM && !/teleportation circle/i.test(sName)) {
-    parts.push(`You teleport up to ${teleM[1]} feet to an unoccupied space you can see.`);
+    mechParts.push(`You teleport up to ${teleM[1]} feet to an unoccupied space you can see.`);
   }
 
   const cleanDesc = String(spObj.desc || "")
     .replace(/(\d+)-ft\b/gi, "$1-foot")
+    .replace(/\b(\d+)\s*ft\.(?=\s+[A-Z]|$)/g, "$1 feet.")
     .replace(/\b(\d+)\s*ft\.?/gi, "$1 feet");
-  parts.push(`${spObj.school}. ${cleanDesc}`);
-  if (isAuto) parts.push("[Always Prepared]");
-  return parts.join(" ");
+  const descLine = `${spObj.school}. ${cleanDesc}${isAuto ? " (Always Prepared)" : ""}`;
+  return mechParts.length ? `${mechParts.join(" ")}\n\n${descLine}` : descLine;
 }
 
 function buildActiveCombatAbilities(ch, d) {
@@ -1550,19 +1644,21 @@ function buildAtlasMarkdown(ch) {
   }
   if (resRows.length) lines.push(yamlListOfObjects("class_resources", resRows).trimEnd());
 
-  // Combat+-ready Weapon Attacks + Active Abilities
-  const actEntries = d.weaponAttacks.map(w => {
+  // Combat+-ready Weapon Attacks + Auto Burst/Scatter + Active Abilities
+  const actEntries = [];
+  for (const w of d.weaponAttacks) {
     const wObj = GAME_DATA.weapons[w.name];
-    return {
+    actEntries.push({
       name: w.name,
       range: w.range,
       attack: `1d20 ${w.attack}`,
       damage: w.damage,
       type: w.type,
-      ammo: [w.ammo, w.hasMastery ? `Mastery: ${w.mastery}` : ""].filter(Boolean).join(" · "),
-      text: formatWeaponCombatPlusText(w, wObj)
-    };
-  });
+      ammo: [w.ammo, w.hasMastery ? w.mastery : ""].filter(Boolean).join(" · "),
+      text: formatWeaponCombatPlusText(w, wObj, d.pb)
+    });
+    for (const alt of buildWeaponAltModeEntries(w, wObj)) actEntries.push(alt);
+  }
   const activeAbilities = buildActiveCombatAbilities(ch, d);
   for (const ea of activeAbilities.extraActions) actEntries.push(ea);
   for (const ca of (ch.customActions || [])) actEntries.push(ca);
