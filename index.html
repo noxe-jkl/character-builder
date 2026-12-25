@@ -1381,7 +1381,10 @@ function formatSpellCombatPlusText(sName, spObj, effAtk, effDC, effMod, charLv, 
 
   const cleanDesc = String(spObj.desc || "")
     .replace(/(\d+)-ft\b/gi, "$1-foot")
+    .replace(/\b1\s*ft\.(?=\s+[A-Z]|$)/gi, "1 foot.")
+    .replace(/\b1\s*ft\.?/gi, "1 foot")
     .replace(/\b(\d+)\s*ft\.(?=\s+[A-Z]|$)/g, "$1 feet.")
+    .replace(/\b1\s*ft\.?/gi, "1 foot")
     .replace(/\b(\d+)\s*ft\.?/gi, "$1 feet");
   const descLine = `${spObj.school}. ${cleanDesc}${isAuto ? " (Always Prepared)" : ""}`;
   return mechParts.length ? `${mechParts.join(" ")}\n\n${descLine}` : descLine;
