@@ -1059,7 +1059,13 @@ function yamlListOfObjects(key, arr, indent = "") {
     if (!entries.length) continue;
     entries.forEach(([k, val], idx) => {
       const prefix = idx === 0 ? `${indent}  - ` : `${indent}    `;
-      out += `${prefix}${k}: ${yamlScalar(val)}\n`;
+      if (typeof val === "string" && /[\n\r]/.test(val)) {
+        const blockIndent = `${indent}      `;
+        const body = val.replace(/\r\n/g, "\n").trim().split("\n").map(ln => ln === "" ? "" : blockIndent + ln).join("\n");
+        out += `${prefix}${k}: |-\n${body}\n`;
+      } else {
+        out += `${prefix}${k}: ${yamlScalar(val)}\n`;
+      }
     });
   }
   return out;
